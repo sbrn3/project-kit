@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mockup — {{OPTION NAME}}</title>
+
+<!-- Link the project's visual tokens stylesheet here, or define :root variables matching its design tokens. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+/* Replace these defaults with the project's real design tokens. */
+:root {
+  --color-bg: #f6f7f9;
+  --color-surface: #ffffff;
+  --color-border: #dde2ea;
+  --color-text: #1a1a2e;
+  --color-text-secondary: #555a66;
+  --color-primary: #1a3a5c;
+  --font-heading: 'DM Serif Display', Georgia, serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+  --radius-lg: 12px;
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.08);
+}
+
+/* ── Switcher bar: fixed identity so it stays legible over any theme ── */
+.mk-bar {
+  position: sticky; top: 0; z-index: 10;
+  display: flex; flex-wrap: wrap; gap: .8rem; align-items: center; justify-content: space-between;
+  padding: .7rem 1.1rem;
+  background: #0f1117; color: #e8eaf0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  font-family: 'Inter', system-ui, sans-serif; font-size: .85rem;
+}
+.mk-bar strong { font-weight: 600; }
+.mk-bar .dir { color: #a0a8b8; font-weight: 400; }
+.mk-options { display: flex; gap: .35rem; }
+.mk-options button {
+  background: rgba(255,255,255,0.06); color: #e8eaf0;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 999px;
+  padding: .3rem .8rem; font-size: .78rem; cursor: pointer; font-family: inherit;
+}
+.mk-options button.active { background: #ffffff; color: #0f1117; border-color: #ffffff; font-weight: 600; }
+
+/* ── Stage: uses the project's tokens. Everything below uses var(--color-*) / var(--font-*). ── */
+body { margin: 0; }
+.mk-stage {
+  min-height: 100vh;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  padding: 2.5rem 1.5rem;
+}
+.mk-stage-inner { max-width: 720px; margin: 0 auto; }
+
+.demo-card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.4rem 1.5rem;
+  box-shadow: var(--shadow-md);
+}
+.demo-card h2 { font-family: var(--font-heading); font-weight: 400; margin: 0 0 .4rem; color: var(--color-text); }
+.demo-card p { color: var(--color-text-secondary); margin: 0; }
+.demo-stat { font-family: var(--font-heading); font-size: 2.4rem; color: var(--color-primary); font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+
+<div class="mk-bar">
+  <span><strong>{{OPTION NAME}}</strong> <span class="dir">— {{one-line direction}}</span></span>
+  <div class="mk-options">
+    <button class="active" onclick="setMode(this, 'light')">Light</button>
+    <button onclick="setMode(this, 'dark')">Dark</button>
+  </div>
+</div>
+
+<div class="mk-stage">
+  <div class="mk-stage-inner">
+    <!-- Replace this demo card with the real mockup component using synthetic data only -->
+    <div class="demo-card">
+      <div class="demo-stat">128</div>
+      <h2>Demo component</h2>
+      <p>Replace me with synthetic data. Wire the switcher to the project's real themes or viewport widths.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+function setMode(btn, mode) {
+  document.documentElement.setAttribute('data-theme', mode);
+  document.querySelectorAll('.mk-options button').forEach(b => b.classList.toggle('active', b === btn));
+}
+</script>
+</body>
+</html>
