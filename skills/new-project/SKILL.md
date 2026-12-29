@@ -1,7 +1,7 @@
 ---
 name: new-project
 description: Stand up a brand-new project directory with the split role rulebook, 5 worker definitions, 9 active workflow skills, and optional GitHub Build queue setup. Use when the user says "/new-project", "set up a new project", "scaffold a project", "start a new repo", or "add the standard skills and docs to this directory". For documenting an EXISTING codebase, use the built-in /init instead.
-version: 3.0.0
+version: 3.1.0
 ---
 
 # new-project
@@ -24,12 +24,13 @@ Scaffold a fresh project from project-kit (the `project-kit` folder containing t
 **Only if the owner said yes to GitHub:**
 1. Create the repository (confirm visibility: private by default unless requested): `gh repo create <owner>/<name> --private --source <dir>`.
 2. Create the `orchestration` label: `gh label create orchestration --description "Pinned build queue issue" --repo <owner>/<name>`.
-3. Open and pin a `"Build queue"` issue (`gh issue create --title "Build queue" --label orchestration ...`) with the body layout from `docs/agents/orchestrator.md`:
-   - `Orchestrator: none`
+3. Open and pin a `"Build queue"` issue (`gh issue create --title "Build queue" --label orchestration ...`) with the body layout from `docs/agents/foreman.md`:
+   - `Foreman: none`
    - `Now: idle — queue empty`
    - Optional device/target lock line (only if Step 1 named a shared test target)
    - Ordered table: `| # | Slug | Branch | Commit | Status |`
    Pin it (and lock to collaborators if desired) and record the issue number and owner GitHub login for Steps 3–4.
+4. Optionally create the 6 starter `group:*` labels for the `librarian` (`gh label create --force`): `group:small-bugs` (`d93f0b`), `group:deep-bug` (`b60205`), `group:ui-polish` (`fbca04`), `group:product` (`0e8a16`), `group:big-feature` (`1d76db`), and `group:housekeeping` (`6e7781`) — customize as the project grows.
 
 If the owner said no to GitHub (or deferred it), replace `issue #{{QUEUE_ISSUE}}` references in the copied files with a note that work is tracked locally in `docs/plans/README.md` until a GitHub repo exists.
 
@@ -38,12 +39,12 @@ If the owner said no to GitHub (or deferred it), replace `issue #{{QUEUE_ISSUE}}
 Copy everything under `<kit>/project-template/` into `<dir>` (including the dot-folders `.agents/`, `.claude/agents/`, and `.gitignore`), without overwriting files a scaffolding CLI already made; merge `.gitignore` instead.
 
 This gives the project:
-- `AGENTS.md`, `CLAUDE.md`, `docs/agents/orchestrator.md`
+- `AGENTS.md`, `CLAUDE.md`, `docs/agents/foreman.md`
 - `STATUS.md` ("Needs the owner" only), `JOURNAL.md`, `README.md`, `docs/CONTEXT.md`, `docs/plans/README.md`
 - `.agents/skills/README.md`
 - `.claude/agents/`: `slice-builder.md`, `slice-builder-hard.md`, `proofreader.md`, `librarian.md`, `scout.md`
 
-- **Device guide:** if Step 1 named test devices/targets or protected hardware, add a concise `docs/agents/device.md` starter with those rules (never touch real-user devices/data, how to launch/reset the safe target, synthetic data only). Otherwise remove the `docs/agents/device.md` pointer from `AGENTS.md` and `docs/agents/orchestrator.md`.
+- **Device guide:** if Step 1 named test devices/targets or protected hardware, add a concise `docs/agents/device.md` starter with those rules (never touch real-user devices/data, how to launch/reset the safe target, synthetic data only). Otherwise remove the `docs/agents/device.md` pointer from `AGENTS.md` and `docs/agents/foreman.md`.
 - Fill every `{{…}}` placeholder: project name, today's date, stack, gate command, privacy rule, protected targets/mechanisms, queue issue number, and owner GitHub login. Leave a placeholder only where the fact is genuinely unknown, and call it out in the report.
 - Add stack-specific ignores (dependencies, build output) to `.gitignore`.
 

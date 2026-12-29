@@ -10,8 +10,8 @@ disable-model-invocation: true
 Use synthetic data only. Never show or upload real user data or secrets.
 
 - **On a device, emulator, or shared target:** follow `docs/agents/device.md` if present.
-  Start your own server; don't reuse one you found running. Only the orchestrator and its
-  checker use a shared test target.
+  Start your own server; don't reuse one you found running. Only the Foreman and its
+  Inspector use a shared test target.
 - **Local preview:** run the dev command from `AGENTS.md`. Note which platform features are
   missing or faked in a local preview.
 - **Speed:** a debug build is slower than a release build. Find a slowdown there, but

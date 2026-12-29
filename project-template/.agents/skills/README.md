@@ -18,10 +18,10 @@ Quick cheat sheet — not sure what to type? Pick the row matching what you're d
 | `/code-review` | Single-pass read-only review of a diff on Standards (`AGENTS.md`) and Specification (`plan.html` / `exec.md`). | Checking a branch, PR, or ordinary slice (risky/`🟡` slices use `proofreader`). | {{yes / no}} |
 | `/visual-surgery` | Restyles a working screen using project tokens without changing behavior, or runs a read-only cross-screen check (`Audit only`). | Fixing drift/flatness with a clear direction, or auditing consistency. | {{yes / no}} |
 | `/improve-codebase-architecture` | Finds shallow modules and leaking seams; writes a temp HTML report with candidates and one top recommendation. | Periodic cleanup or when changes feel tangled (then `/grill` → `/plan`). | {{yes / no}} |
-| `/wrap-up` | Verifies work since `origin/main`, runs the gate if code changed, checks worktrees, and updates only changed homes. | Closing a side task or session (queued plans use orchestrator + `librarian`). | {{yes / no}} |
+| `/wrap-up` | Verifies work since `origin/main`, runs the gate if code changed, checks worktrees, and updates only changed homes. | Closing a side task or session (queued plans use Foreman + `librarian`). | {{yes / no}} |
 
 ### Typical flow
 
 - **Starting out:** `/catch-me-up` at the start of any session.
-- **Shaping & building:** `/grill` (if fuzzy) → `/level-up-ui` (optional, if UI feels dull) → `/plan` → build slices (`slice-builder` / `proofreader` / checker / `librarian`).
+- **Shaping & building:** `/grill` (if fuzzy) → `/level-up-ui` (optional, if UI feels dull) → `/plan` → build slices (`slice-builder` / `proofreader` / Inspector / `librarian`).
 - **Maintenance & polish:** `/dev`, `/visual-surgery`, `/code-review`, `/improve-codebase-architecture`, `/wrap-up`.

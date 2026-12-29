@@ -60,8 +60,8 @@ such as "add schema," "write adapters" or "wire UI."
 
 ## Workers `[C3-C4]`
 
-Slices run in order by default. The coordinator session (strongest model) plans,
-hands each slice to a worker, and verifies; it does not build delegated slices.
+Slices run in order by default. The Planner plans; the Foreman (strongest model) hands
+each slice to a worker and verifies — it does not build delegated slices.
 Each worker is a fresh context per slice: a subagent if the tool has one (Claude Code
 subagents, defined in `.claude/agents/`; Codex subagents; Antigravity `invoke_subagent`),
 otherwise a new session given only `AGENTS.md`, the exec protocol and the slice. The
@@ -71,23 +71,23 @@ otherwise a new session given only `AGENTS.md`, the exec protocol and the slice.
 | --- | --- | --- |
 | 🟢 follows an existing pattern | `slice-builder` | Sonnet |
 | 🟡 high-effort | `slice-builder-hard` | Opus |
-| needs the owner, a live check, or the coordinator's context (e.g. final audit) | `inline` | coordinator |
+| needs the owner, a live check, or the Foreman's context (e.g. final audit) | `inline` | Foreman |
 
 Bounded read-only lookups during planning or review may go to `scout` (Haiku).
 Serial delegation needs no worktree: the worker edits the stage branch checkout.
 The gain is cost, not speed; do not claim savings without telemetry.
 
-**Per slice, the coordinator:**
+**Per slice, the Foreman:**
 
 1. Spawns the worker with only the slice ID, `exec.md` path and `PROGRESS.md` path.
 2. Treats the report as a claim: checks `git diff --name-only` against the slice's
    files and rejects edits outside them.
 3. Runs the gate itself (the `AGENTS.md` gate). A slice is `done` only on
-   the coordinator's green run.
+   the Foreman's green run.
 4. For ordinary slices, runs `$code-review` from the slice's starting commit. For a
    risky/`🟡` slice (or one touching a protected mechanism), runs a fresh read-only
-   `proofreader` instead (`docs/agents/orchestrator.md`) and fixes HIGH and MEDIUM
-   findings before the checker starts. Then updates only that slice card's `state` and
+   `proofreader` instead (`docs/agents/foreman.md`) and fixes HIGH and MEDIUM
+   findings before the Inspector starts. Then updates only that slice card's `state` and
    `NOW` in `plan.html`.
 
 **Parallel waves are opt-in.** Add an `Execution waves` table only when two ready
@@ -115,7 +115,7 @@ red-green loop rather than writing all its code in one pass:
 3. Repeat per seam until the slice's acceptance-story IDs are all satisfied.
 4. Don't refactor mid-loop. Once the slice is green, run `$code-review` from the
    commit at the start of the slice for ordinary slices, or a fresh read-only
-   `proofreader` for risky/`🟡` slices (`docs/agents/orchestrator.md`). Confirmed
+   `proofreader` for risky/`🟡` slices (`docs/agents/foreman.md`). Confirmed
    Standards-axis fixes may be applied; Spec-axis findings return as judgement calls.
 
 Use one fresh session (or one delegated worker) per slice. Keep full searches, diffs, and

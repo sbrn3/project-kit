@@ -73,22 +73,22 @@ Every fact has one home, and everywhere else links to it.
 
 ## Orchestration
 
-One orchestrator session builds, merges, tags, and uses shared test targets. The live queue is
+One Foreman session builds, merges, tags, and uses shared test targets. The live queue is
 pinned issue #{{QUEUE_ISSUE}}, "Build queue". No tool's private memory holds orchestration state;
 where a memory disagrees with these files or the queue, they win.
 
-- **Orchestrating, taking over, or handing a plan over:** read `docs/agents/orchestrator.md`.
+- **Running builds, taking over, or handing a plan over:** read `docs/agents/foreman.md`.
 - **Checking on a device or shared target:** read `docs/agents/device.md` (if present).
 - **Building a slice:** read this file, the plan's `exec.md` § Protocol, your slice and the files it names.
 - Your branch's copies may be stale: run `git fetch origin` and read them from `origin/main`,
-  for example `git show origin/main:docs/agents/orchestrator.md`.
+  for example `git show origin/main:docs/agents/foreman.md`.
 
-If you are not the session on the queue's `Orchestrator:` line, never merge, tag, edit the queue,
-or use a shared test target unless the orchestrator gave you that job as its worker. Workers
+If you are not the session on the queue's `Foreman:` line, never merge, tag, edit the queue,
+or use a shared test target unless the Foreman gave you that job as its worker. Workers
 never commit.
 
 **Worker reports.** Reply in this form, at most 150 tokens, with details in a file. Fill in every
-line; write `none` rather than leave one out. A report is a claim: the orchestrator still checks.
+line; write `none` rather than leave one out. A report is a claim: the Foreman still checks.
 
 Builder:
 ```
@@ -99,7 +99,7 @@ CHOICES I MADE: <anything the plan didn't decide, or any departure from a mockup
 NOT SURE ABOUT: <or unchecked>
 DETAILS: <file>
 ```
-Checker:
+Inspector:
 ```
 BUILD: <commit actually tested>
 RESULT: <n> PASS · <n> FAIL · <n> CANNOT-REPRODUCE
@@ -115,7 +115,7 @@ DETAILS: <results file, up to three screenshots>
   naming the model that wrote the change, in its tool's own format; PR descriptions end with
   that tool's generation line if it has one. Never name another tool or model.
 - Commit, push, merge, tag, deploy, and create remote repos each require explicit owner
-  authorization (or standing authority recorded in `docs/agents/orchestrator.md`).
+  authorization (or standing authority recorded in `docs/agents/foreman.md`).
 - Use a sibling **worktree** for broad, risky, multi-session, or parallel work. Two or more
   active worktrees/agents → separate branches, merge via PR in order.
 - Process termination (the `dev` skill) is destructive — only on explicit request.

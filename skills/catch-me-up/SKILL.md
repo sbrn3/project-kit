@@ -33,7 +33,7 @@ Only these sections. No preamble. One clause per bullet. Empty section → "none
 
 - **State** — up to 3 bullets: branch, what shipped last, anything dirty, divergent, or
   failing in CI.
-- **Orchestration** — the Build queue's `Orchestrator:`/`Now:` lines and next plan (if
+- **Orchestration** — the Build queue's `Foreman:`/`Now:` lines and next plan (if
   used), plus any other active sessions.
 - **Doc drift** — count plus the one or two that matter; mention `--fix`.
 - **Bugs** — one line per open issue: `#n title — <=10-word read`, marking any that look

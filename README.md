@@ -1,5 +1,7 @@
 # project-kit
 
+[![Meet the AI crew behind project-kit — interactive guide](docs/banner.png)](https://sbrn3.github.io/project-kit/)
+
 A friendly starter kit for **agentic software development** — building software with AI coding tools (Claude Code, Codex, Antigravity) in a way that stays calm, organized, and easy to pick up.
 
 Instead of letting one huge chat improvise code and lose track of what's true, `project-kit` gives every project:
@@ -7,6 +9,8 @@ Instead of letting one huge chat improvise code and lose track of what's true, `
 - a clear shared rulebook (`AGENTS.md`),
 - simple background helpers that build, review, check, and tidy docs for you,
 - and one obvious place for every fact so nothing gets duplicated or forgotten.
+
+**[Meet the crew in your browser →](https://sbrn3.github.io/project-kit/)**
 
 ## Quick start (5 minutes)
 
@@ -48,7 +52,7 @@ Imagine you want to add a **search bar** to your app:
 1. **Shape it (`/grill`).** The AI interviews you in short rounds so you agree on what "search" should and shouldn't do before any code exists.
 2. **Design it (`/plan`).** It checks the real codebase, writes an easy-to-read `plan.html` you can open in your browser, and breaks the work into small testable slices. Nothing gets built until you say yes.
 3. **Build in small slices.** Your main chat stays free to talk to you while a fresh helper (`slice-builder`) builds one slice at a time and runs the tests.
-4. **Verify.** Ordinary slices get `/code-review`. Riskier changes (like databases, auth, or payments) get a skeptical read-only `proofreader`, and UI/runtime changes get checked on a safe test target with synthetic data.
+4. **Verify.** Ordinary slices get `/code-review`. Riskier changes (like databases, auth, or payments) get a skeptical read-only `proofreader`, and UI/runtime changes get checked by an **Inspector** on a safe test target with synthetic data.
 5. **Tidy up.** When a plan ships, the `librarian` updates your docs, keeps open issues clean and free of duplicates, and sends you a 3-line summary. For smaller side tasks, run `/wrap-up`.
 
 ## Skills at a glance
@@ -57,7 +61,7 @@ Imagine you want to add a **search bar** to your app:
 
 | Skill | What it does | When to use it |
 |---|---|---|
-| `/new-project` | Scaffolds a new repo with the rulebook (`AGENTS.md`, `docs/agents/orchestrator.md`), 5 helpers, the 9 active skills, and optional GitHub repo + Build queue issue. | Once, when starting a brand-new project. For an existing codebase, use `/init` instead. |
+| `/new-project` | Scaffolds a new repo with the rulebook (`AGENTS.md`, `docs/agents/foreman.md`), 5 helpers, the 9 active skills, and optional GitHub repo + Build queue issue. | Once, when starting a brand-new project. For an existing codebase, use `/init` instead. |
 
 ### Active skills (copied into each project's `.agents/skills/`)
 
@@ -71,17 +75,18 @@ Imagine you want to add a **search bar** to your app:
 | `/code-review` | Single-pass read-only review of a diff on Standards (`AGENTS.md` hard rules, test quality) and Specification (`plan.html` / `exec.md`). | Checking a branch, PR, or ordinary slice after tests pass. | Read-only unless you ask for fixes. High-risk/`🟡` slices use `proofreader` instead. |
 | `/visual-surgery` | Restyles an existing working screen using project tokens without changing behavior — or runs a read-only cross-screen check (`Audit only`). | Fixing visual drift, spacing, or contrast when direction is clear, or auditing all screens. | Not for new features or bold redesigns (use `/level-up-ui` or `/plan`). |
 | `/improve-codebase-architecture` | Finds shallow pass-through modules and leaking seams; writes a self-contained HTML report in your OS temp folder with candidate refactors and one top pick. | Periodic cleanup, or when changes feel tangled and you want structural simplification ideas. | Analysis only — hand the chosen candidate to `/grill`, then `/plan`. |
-| `/wrap-up` | Verifies work since `origin/main`, runs tests/checks if code changed, warns about dirty worktrees, and updates only changed doc homes. | Closing a focused side task or ending a session (never assumes commit or push permission). | For queued plans that just shipped, the orchestrator and `librarian` handle closing instead. |
+| `/wrap-up` | Verifies work since `origin/main`, runs tests/checks if code changed, warns about dirty worktrees, and updates only changed doc homes. | Closing a focused side task or ending a session (never assumes commit or push permission). | For queued plans that just shipped, the Foreman and `librarian` handle closing instead. |
 
 ## Meet the crew
 
-You only talk to one main chat (**the orchestrator**). Behind the scenes, it hands focused jobs to small helpers so nothing gets messy or overloaded:
+You only talk to one main chat (**the Foreman**). Behind the scenes, it hands focused jobs to small helpers so nothing gets messy or overloaded:
 
-- **Orchestrator (your main chat):** plans with you, reviews results, runs tests, and asks before anything risky.
+- **Planner:** interviews you, checks overlaps, and writes the approved plan before any code is edited.
+- **Foreman (your main chat):** plans with you, reviews results, runs tests, and asks before anything risky.
 - **`slice-builder` / `slice-builder-hard`:** builds one small slice of an approved plan and runs its tests. Never commits on its own.
 - **`proofreader`:** a skeptical read-only reviewer for high-risk slices (databases, auth, payments, crypto). Tries to break the code before it ships.
-- **Checker:** tests a finished slice on a safe test target using synthetic data and reports pass/fail.
-- **`librarian`:** after a plan ships, updates docs, keeps GitHub issues tidy (standard format, no duplicates, closes finished ones), and gives you a 3-line summary.
+- **Inspector:** tests a finished slice on a safe test target using synthetic data and reports pass/fail.
+- **`librarian`:** after a plan ships, updates docs, keeps GitHub issues tidy (`group:*` labels, no duplicates, closes finished ones), audits naming/worktrees, and gives you a 3-line summary.
 - **`scout`:** fast read-only helper for quick codebase lookups.
 
 ## The 4 habits behind the kit
@@ -96,7 +101,8 @@ You only talk to one main chat (**the orchestrator**). Behind the scenes, it han
 | Path | What it is |
 |------|------------|
 | `skills/` | 9 active shared workflow skills (generic, adapted per project in `.agents/skills/`) plus `/new-project`. |
-| `project-template/` | Files `/new-project` copies into a new repo (`AGENTS.md`, `CLAUDE.md`, `docs/agents/orchestrator.md`, `STATUS.md`, `JOURNAL.md`, `docs/CONTEXT.md`, `docs/plans/README.md`, `.agents/skills/README.md`, and the 5 workers in `.claude/agents/`). |
+| `project-template/` | Files `/new-project` copies into a new repo (`AGENTS.md`, `CLAUDE.md`, `docs/agents/foreman.md`, `STATUS.md`, `JOURNAL.md`, `docs/CONTEXT.md`, `docs/plans/README.md`, `.agents/skills/README.md`, and the 5 workers in `.claude/agents/`). |
+| `docs/` | Live interactive crew guide (`docs/index.html`) and hero banner (`docs/banner.png`). |
 | `scripts/install.py` | Generates `~/.claude/skills/<name>/SKILL.md` pointer files for the kit. |
 
 ## How it connects to `~/.claude`

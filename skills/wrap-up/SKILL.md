@@ -8,8 +8,8 @@ disable-model-invocation: true
 # Wrap up
 
 This does not authorize committing, pushing, merging, stopping processes, or discarding
-work. For a queued plan, the orchestrator and the `librarian` do this job instead
-(`docs/agents/orchestrator.md`).
+work. For a queued plan, the Foreman and the `librarian` do this job instead
+(`docs/agents/foreman.md`).
 
 ## Every time
 

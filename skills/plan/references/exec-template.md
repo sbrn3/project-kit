@@ -22,7 +22,7 @@ Estimate tokens as UTF-8 bytes divided by four until telemetry is available.
 Inspect narrowly: list paths first, search bounded symbols, read line ranges,
 inspect `git diff --stat` / `--name-only` before targeted diffs, and show quiet
 test output unless a failure needs expansion. Never paste worker logs or diffs
-into the coordinator context.
+into the Foreman context.
 
 ## Standing decisions
 
