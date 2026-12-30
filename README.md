@@ -1,121 +1,129 @@
 # project-kit
 
-[![Meet the AI crew behind project-kit — interactive guide](docs/banner.png)](https://sbrn3.github.io/project-kit/)
+[![Meet the seven helpers behind project-kit and try the interactive guide](docs/banner.png)](https://sbrn3.github.io/project-kit/)
 
-A friendly starter kit for **agentic software development** — building software with AI coding tools (Claude Code, Codex, Antigravity) in a way that stays calm, organized, and easy to pick up.
+**Give your AI a job, agree on the plan and see how it checked the result.** Project-kit gives Claude Code, Codex or Antigravity a shared set of instructions for building software. You decide what to build. The crew works in small steps and leaves a record you can pick up in another session.
 
-Instead of letting one huge chat improvise code and lose track of what's true, `project-kit` gives every project:
-- a small set of `/…` workflow shortcuts (**skills**),
-- a clear shared rulebook (`AGENTS.md`),
-- simple background helpers that build, review, check, and tidy docs for you,
-- and one obvious place for every fact so nothing gets duplicated or forgotten.
+[Try the picnic checklist](https://sbrn3.github.io/project-kit/) · [Meet the crew](https://sbrn3.github.io/project-kit/#view-crew) · [Explore the design philosophy](https://sbrn3.github.io/project-kit/#detailed)
 
-**[Meet the crew in your browser →](https://sbrn3.github.io/project-kit/)**
+## New to agentic coding?
+
+Ask a chat what to pack for a picnic and you might get a list. Give a coding agent access to a project folder and it can turn that list into a page, tick the boxes and check the count.
+
+[Follow the animated handover](https://sbrn3.github.io/project-kit/#view-story) to see why the counter stayed at zero after 12 tests passed. The [Builder and Inspector reports](https://sbrn3.github.io/project-kit/#handoffs-7) show what each helper actually checked. The example runs in your browser without installing the kit or connecting a GitHub account.
 
 ## Quick start (5 minutes)
 
-**You'll need:** Git, Python 3, and an AI coding tool (Claude Code, Codex, or Antigravity). Optional: the [GitHub CLI](https://cli.github.com/) (`gh`) if you want GitHub repos, issues, and pull requests.
+Choose **one** coding tool. You'll also need Git and, for the shortcut installer, Python 3.10 or later. VS Code is an optional editor. The [GitHub CLI](https://cli.github.com/) is useful if you want the crew to work with a GitHub repository, issues and pull requests.
 
-1. **Get the kit.** Clone or copy `project-kit` anywhere on your computer.
-2. **Install the `/…` shortcuts.** Open a terminal inside `project-kit` and run:
+1. **Get the kit.** In a terminal, go to the folder where you keep projects and run
+
    ```sh
-   python scripts/install.py
+   git clone https://github.com/sbrn3/project-kit.git
+   cd project-kit
    ```
-3. **Create your first project.** Open your AI coding tool in the folder where you keep projects and type:
-   ```text
-   /new-project
-   ```
-   It asks a few plain questions (name, stack, devices, privacy, and whether you want a GitHub repo + Build queue issue) and sets everything up.
-4. **Start building.** Inside your new project folder, type `/grill` if your idea is still rough, or `/plan` if you already know what you want to build.
+
+2. **Choose how to start.**
+
+   - **Claude Code** — Run `python scripts/install.py` from the kit folder. This creates shortcuts in `~/.claude/skills/` that point back to this copy of the kit. Keep it in place. In the folder where you keep projects, ask Claude Code to run `/new-project`.
+   - **Codex or Antigravity** — Open the kit folder and ask your agent to follow [`skills/new-project/SKILL.md`](skills/new-project/SKILL.md). For example, “Read the new-project skill and help me create a project called picnic alongside project-kit. Ask me about the setup first.”
+
+3. **Choose what to create.** The setup questions cover your project, devices, privacy and checks. You can keep the project local. Creating a GitHub repository and a pinned Build queue issue is optional.
+
+4. **Open the new project folder** and try this request.
+
+   > Plan a picnic checklist I can open in my browser. It should count the items I tick and start fresh when I reload. Show me the plan before changing any code.
+
+   Use `/grill` for open questions or `/plan` for a clear change. If your tool doesn't recognise a shortcut, ask it to read the matching `.agents/skills/<name>/SKILL.md` in your project.
+
+[See how the tools fit together](https://sbrn3.github.io/project-kit/#setup-1) · [Explore a local-only setup](https://sbrn3.github.io/project-kit/#queue-8)
 
 ## What should I type?
 
-You don't need to memorize every command. Start from what you're trying to do:
+A **skill** gives instructions for a task. A **role** says who carries it out and what they're allowed to change. Follow a skill name for its source or open [the interactive examples](https://sbrn3.github.io/project-kit/#skills-1).
 
-| What you're thinking | Type this |
-|---|---|
-| "I'm starting a brand-new project." | `/new-project` |
-| "I forgot where I left off yesterday." | `/catch-me-up` |
-| "I have a rough idea — help me think it through." | `/grill` |
-| "I know what I want — let's design it before writing code." | `/plan` |
-| "The screen works, it just feels generic or boring." | `/level-up-ui` |
-| "The screen looks messy or inconsistent." | `/visual-surgery` |
-| "Run the app so I can see it (or stop a stuck server)." | `/dev` |
-| "Double-check these code changes." | `/code-review` |
-| "The code feels tangled — where should I simplify?" | `/improve-codebase-architecture` |
-| "Save my place and wrap up for today." | `/wrap-up` |
+| What you want to do | Skill | What you get |
+| --- | --- | --- |
+| Start a new project | [`/new-project`](skills/new-project/SKILL.md) | A project folder, shared rules, worker definitions and the skills that fit your project. |
+| Remember where you left off | [`/catch-me-up`](skills/catch-me-up/SKILL.md) | A read-only briefing by default, including what shipped, what is active and what needs you. |
+| Work through a rough idea | [`/grill`](skills/grill/SKILL.md) | Questions that settle the scope, vocabulary and important decisions. |
+| Agree on a change | [`/plan`](skills/plan/SKILL.md) | A plan sized to the change, with a way to check the result. |
+| Explore a new visual direction | [`/level-up-ui`](skills/level-up-ui/SKILL.md) | A design proposal and, where useful, a mockup for review. |
+| Polish an existing screen | [`/visual-surgery`](skills/visual-surgery/SKILL.md) | Visual fixes that preserve behaviour, or a read-only audit. |
+| Run or preview the app | [`/dev`](skills/dev/SKILL.md) | A local preview using test data. Stopping processes needs an explicit request. |
+| Check a change against the plan | [`/code-review`](skills/code-review/SKILL.md) | A review of ordinary changes against the project rules and agreed behaviour. |
+| Find a useful refactor | [`/improve-codebase-architecture`](skills/improve-codebase-architecture/SKILL.md) | An HTML report suggesting where to simplify and why. |
+| Finish a side task | [`/wrap-up`](skills/wrap-up/SKILL.md) | Verification and updates to the records affected by your work. |
 
 ## How a feature goes from idea to shipped
 
-Imagine you want to add a **search bar** to your app:
+Follow the [picnic example step by step](https://sbrn3.github.io/project-kit/#workflow-1) or see [the full workflow](https://sbrn3.github.io/project-kit/#steps-1).
 
-1. **Shape it (`/grill`).** The AI interviews you in short rounds so you agree on what "search" should and shouldn't do before any code exists.
-2. **Design it (`/plan`).** It checks the real codebase, writes an easy-to-read `plan.html` you can open in your browser, and breaks the work into small testable slices. Nothing gets built until you say yes.
-3. **Build in small slices.** Your main chat stays free to talk to you while a fresh helper (`slice-builder`) builds one slice at a time and runs the tests.
-4. **Verify.** Ordinary slices get `/code-review`. Riskier changes (like databases, auth, or payments) get a skeptical read-only `proofreader`, and UI/runtime changes get checked by an **Inspector** on a safe test target with synthetic data.
-5. **Tidy up.** When a plan ships, the `librarian` updates your docs, keeps open issues clean and free of duplicates, and sends you a 3-line summary. For smaller side tasks, run `/wrap-up`.
+1. **Agree on the outcome.** The Planner asks whether the page should remember ticks after a refresh. You choose a fresh list each time. Saving ticks remains a separate idea.
+2. **Build one small change.** The Foreman gives the Builder [a brief](https://sbrn3.github.io/project-kit/#handoffs-2) with allowed files and checks. The Builder tests the maths and flags an interaction it hasn't tried.
+3. **Check the running page.** The Inspector taps “Picnic rug” on a safe test target. The box changes, but the count stays at zero. The Foreman records the [failed check](https://sbrn3.github.io/project-kit/#queue-4).
+4. **Fix and recheck.** The Builder adds a test for the tap, then fixes the counter. The Inspector tries the original failure and related actions. [See what happens after two failed repairs](https://sbrn3.github.io/project-kit/#cases-5).
+5. **Verify the release.** The Foreman checks the exact revision, permissions and results. After the change ships, the Librarian updates the records and prepares [three lines for you](https://sbrn3.github.io/project-kit/#handoffs-6).
 
 ## Skills at a glance
 
-### Global only (not copied into repos)
+`/new-project` runs from the kit. It adapts up to nine other skills into your project's `.agents/skills/` directory. A project without a user interface can skip visual skills.
 
-| Skill | What it does | When to use it |
-|---|---|---|
-| `/new-project` | Scaffolds a new repo with the rulebook (`AGENTS.md`, `docs/agents/foreman.md`), 5 helpers, the 9 active skills, and optional GitHub repo + Build queue issue. | Once, when starting a brand-new project. For an existing codebase, use `/init` instead. |
-
-### Active skills (copied into each project's `.agents/skills/`)
-
-| Skill | What it does | When to use it | Good to know |
-|---|---|---|---|
-| `/catch-me-up` | Reads live git, worktrees, open issues, CI, `STATUS.md`, and the plan ledger; returns a short brief. Defaults to delegating heavy work to background helpers. | Opening a new session or asking "where were we?" | Read-only by default. `--fix` repairs doc drift and triages issues (only on a branch starting at `origin/main`). |
-| `/grill` | Interviews you in rounds to sharpen a fuzzy design, saving agreed words in `docs/CONTEXT.md` and big decisions in `JOURNAL.md`. | Before planning, when the problem or design still has open questions. | Writes no product code. Skip straight to `/plan` if scope is already clear. |
-| `/level-up-ui` | Uses lateral-thinking prompts and a taste gate to push a dull screen toward one distinctive direction (optional mockup). | When a screen *works* but feels safe, generic, or forgettable. | For fuzzy intent, use `/grill` first. For cleanup/consistency, use `/visual-surgery`. |
-| `/plan` | Grades a change C0–C4 and creates proportionate docs: in-chat scope (C0–C1), or `plan.html` + `exec.md` + `PROGRESS.md` + `checks.json` (C2+), vertical slices (C3–C4), and Smart Review + audit (C4). Also handles parking (`references/parking.md`). | Before coding any non-trivial feature, fix, or refactor. | Plan only — code starts after you approve. |
-| `/dev` | Runs, previews, or screenshots the app locally (synthetic data only) — or stops matching dev/test processes by exact PID. | Previewing a build or stopping stuck servers when you ask. | Stopping processes is destructive — only on explicit request. For logic bugs, try a failing test first. |
-| `/code-review` | Single-pass read-only review of a diff on Standards (`AGENTS.md` hard rules, test quality) and Specification (`plan.html` / `exec.md`). | Checking a branch, PR, or ordinary slice after tests pass. | Read-only unless you ask for fixes. High-risk/`🟡` slices use `proofreader` instead. |
-| `/visual-surgery` | Restyles an existing working screen using project tokens without changing behavior — or runs a read-only cross-screen check (`Audit only`). | Fixing visual drift, spacing, or contrast when direction is clear, or auditing all screens. | Not for new features or bold redesigns (use `/level-up-ui` or `/plan`). |
-| `/improve-codebase-architecture` | Finds shallow pass-through modules and leaking seams; writes a self-contained HTML report in your OS temp folder with candidate refactors and one top pick. | Periodic cleanup, or when changes feel tangled and you want structural simplification ideas. | Analysis only — hand the chosen candidate to `/grill`, then `/plan`. |
-| `/wrap-up` | Verifies work since `origin/main`, runs tests/checks if code changed, warns about dirty worktrees, and updates only changed doc homes. | Closing a focused side task or ending a session (never assumes commit or push permission). | For queued plans that just shipped, the Foreman and `librarian` handle closing instead. |
+For small changes (C0–C1), the plan can stay in chat. Larger changes (C2–C4) get a folder under `docs/plans/` with `plan.html` for intent, `exec.md` for instructions, `checks.json` for verification and `PROGRESS.md` for results. C3 and C4 divide the work into testable slices. C4 adds a wider review and an outcome record. See [how planning works](https://sbrn3.github.io/project-kit/#skills-4) and [how to park a plan](skills/plan/references/parking.md).
 
 ## Meet the crew
 
-You only talk to one main chat (**the Foreman**). Behind the scenes, it hands focused jobs to small helpers so nothing gets messy or overloaded:
+The [crew guide](https://sbrn3.github.io/project-kit/#detail-crew) shows each role's brief, boundaries and example work. The Planner and Foreman are coordinating roles. A tool can give a worker a fresh context through a subagent or a separate session.
 
-- **Planner:** interviews you, checks overlaps, and writes the approved plan before any code is edited.
-- **Foreman (your main chat):** plans with you, reviews results, runs tests, and asks before anything risky.
-- **`slice-builder` / `slice-builder-hard`:** builds one small slice of an approved plan and runs its tests. Never commits on its own.
-- **`proofreader`:** a skeptical read-only reviewer for high-risk slices (databases, auth, payments, crypto). Tries to break the code before it ships.
-- **Inspector:** tests a finished slice on a safe test target using synthetic data and reports pass/fail.
-- **`librarian`:** after a plan ships, updates docs, keeps GitHub issues tidy (`group:*` labels, no duplicates, closes finished ones), audits naming/worktrees, and gives you a 3-line summary.
-- **`scout`:** fast read-only helper for quick codebase lookups.
+| Role | Responsibility |
+| --- | --- |
+| [Planner](skills/plan/SKILL.md) | Turns the request into an agreement you can approve. |
+| [Foreman](project-template/docs/agents/foreman.md) | Coordinates the queue, delegates one slice at a time and verifies the evidence before acting. |
+| [Builder](project-template/.claude/agents/slice-builder.md) | Changes the assigned files and runs tests. A [second variant](project-template/.claude/agents/slice-builder-hard.md) handles tricky slices. |
+| [Inspector](https://sbrn3.github.io/project-kit/#detail-crew-inspector) | Tries the running build against the plan and reports passes, failures and anything it couldn't check. |
+| [Scout](project-template/.claude/agents/scout.md) | Answers a narrow question by reading the code. |
+| [Proofreader](project-template/.claude/agents/proofreader.md) | Independently reviews risky work and describes how to reproduce any failure. |
+| [Librarian](project-template/.claude/agents/librarian.md) | Reconciles documentation and ordinary issues with what shipped. |
 
 ## The 4 habits behind the kit
 
-1. **Plan before code.** Agree on what you're building in plain language before editing files.
-2. **Small slices, fresh contexts.** Each slice does one useful thing end to end so helpers stay sharp and easy to check.
-3. **One home for every fact.** Live queue → Build queue issue · Plan status → `docs/plans/README.md` · Needs you → `STATUS.md` · Big decisions → `JOURNAL.md` · Glossary → `docs/CONTEXT.md` · Rules → `AGENTS.md`.
-4. **Tests and explicit approval.** Automated checks are the gate; agents use synthetic data only, never read secrets, and wait for your approval before committing, pushing, merging, or deleting anything.
+1. **Plan before code.** You decide the outcome and [approve a specific revision](https://sbrn3.github.io/project-kit/#reasons-3).
+2. **Keep the job small.** A fresh worker gets [one testable change](https://sbrn3.github.io/project-kit/#reasons-2) and the context it needs.
+3. **Give each fact one home.** Keep lasting decisions and [evidence outside the chat](https://sbrn3.github.io/project-kit/#reasons-7) so a new session can resume.
+4. **Check the work and the permission.** The Foreman verifies the results and checks authority for each action. Standing authority starts off. See the [working rules](https://sbrn3.github.io/project-kit/#rules-1).
+
+## Where the work lives
+
+You choose the order. On GitHub, the named Foreman updates one pinned **Build queue** issue. Ordinary issues hold ideas, bugs and questions. [Compare the queue before and after a release](https://sbrn3.github.io/project-kit/#queue-1) to see why an open idea can stay outside the approved work.
+
+| Question | Where to look |
+| --- | --- |
+| What's being built now, and what's next? | The pinned Build queue, or `docs/plans/README.md` for a local-only project. |
+| What was agreed, and what passed? | The plan folder and its `PROGRESS.md`. |
+| What did we decide, and why? | `JOURNAL.md`. |
+| What needs my input? | `STATUS.md`. |
+| What shipped? | GitHub releases or Git tags. |
 
 ## Layout
 
-| Path | What it is |
-|------|------------|
-| `skills/` | 9 active shared workflow skills (generic, adapted per project in `.agents/skills/`) plus `/new-project`. |
-| `project-template/` | Files `/new-project` copies into a new repo (`AGENTS.md`, `CLAUDE.md`, `docs/agents/foreman.md`, `STATUS.md`, `JOURNAL.md`, `docs/CONTEXT.md`, `docs/plans/README.md`, `.agents/skills/README.md`, and the 5 workers in `.claude/agents/`). |
-| `docs/` | Live interactive crew guide (`docs/index.html`) and hero banner (`docs/banner.png`). |
-| `scripts/install.py` | Generates `~/.claude/skills/<name>/SKILL.md` pointer files for the kit. |
+| Path | What it contains |
+| --- | --- |
+| [`skills/`](skills/) | The setup skill and nine shared workflow skills. |
+| [`project-template/`](project-template/) | The [shared rulebook](project-template/AGENTS.md), worker definitions, Foreman instructions and starter documents. |
+| [`docs/`](docs/) | The [interactive guide](https://sbrn3.github.io/project-kit/) and README banner. |
+| [`scripts/install.py`](scripts/install.py) | The shortcut installer for Claude Code. |
 
 ## How it connects to `~/.claude`
 
-`~/.claude/skills/<name>/SKILL.md` is a generated pointer: same frontmatter, and a body that says "read the repo's `.agents/skills/<name>/SKILL.md`, else this kit's copy". Invoking a skill loads one copy, never two.
+The installer generates small `SKILL.md` pointer files in `~/.claude/skills/`. Each shortcut prefers the project's own instructions, falling back to this kit. The setup skill always points to the kit. After moving the kit or changing skill names or metadata, run the installer again.
 
 ```sh
-python scripts/install.py          # (re)generate pointers after adding or renaming a skill, or editing frontmatter
-python scripts/install.py --check  # report drift; exit 1 if any
+python scripts/install.py
+python scripts/install.py --check
 ```
+
+The check reports missing, changed or extra pointers. Edit the original skills in the kit or your project. Regenerating the shortcuts overwrites changes made to a pointer. Claude Code manages `~/.claude/skills/synced/` separately.
 
 ## Rules
 
-- Edit skills here, not in `~/.claude/skills/` (pointers get overwritten).
-- Never commit credentials, transcripts, memory, history, or real user data.
-- `~/.claude/skills/synced/` is managed by Claude Code and left alone by `install.py`.
+Use synthetic data for examples, screenshots and tests. Keep credentials, transcripts, personal data and private session history out of the repository. Review [the project rules](project-template/AGENTS.md) and [the Foreman's responsibilities](project-template/docs/agents/foreman.md) before giving a session ongoing permissions.
