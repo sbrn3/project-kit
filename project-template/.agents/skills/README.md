@@ -1,4 +1,4 @@
-> **{{Adapted to <stack> | Unadapted}}.** Copied from project-kit on {{DATE}}. {{If unadapted: adapt each skill the first time it is used and mark its row.}}
+> **{{Adapted to <stack> | Unadapted}}.** Copied from Little Project Club on {{DATE}}. {{If unadapted: adapt each skill the first time it is used and mark its row.}}
 
 # Skills
 

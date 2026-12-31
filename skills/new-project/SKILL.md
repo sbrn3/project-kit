@@ -6,7 +6,7 @@ version: 3.1.0
 
 # new-project
 
-Scaffold a fresh project from project-kit (the `project-kit` folder containing this skill — two levels up from `skills/new-project/SKILL.md`, called `<kit>` below): directory, git, the split rulebook, 5 workers, 9 active workflow skills, and optional GitHub Build queue. To document an existing codebase, use the built-in `/init` instead.
+Scaffold a fresh project with Little Project Club. The kit root (`<kit>` below) is two levels up from the directory containing this skill, usually the `project-kit` folder. Set up the directory, git, the split rulebook, 5 workers, 9 active workflow skills and an optional GitHub Build queue. To document an existing codebase, use the built-in `/init` instead.
 
 ## 1. Confirm the essentials (one round of questions)
 

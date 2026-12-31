@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What is agentic coding? · project-kit</title>
-<meta name="description" content="Give an AI a job, meet the crew and see how they check their work. Try a picnic checklist, then explore the decisions, skills and build queue behind it.">
+<title>Meet your AI crew · Little Project Club</title>
+<meta name="description" content="Little Project Club is an AI project kit for building your first app or website. Start with a demo or an idea, meet the seven helpers and try a picnic checklist.">
 <link rel="canonical" href="https://sbrn3.github.io/project-kit/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://sbrn3.github.io/project-kit/">
 <meta property="og:locale" content="en_AU">
-<meta property="og:title" content="Meet your AI crew · project-kit">
-<meta property="og:description" content="From a chat to a working page. Follow the crew as they plan a picnic checklist, catch a bug and check the fix.">
+<meta property="og:title" content="Meet your AI crew · Little Project Club">
+<meta property="og:description" content="An AI project kit for building your first app or website. Follow the crew as they plan a picnic checklist, catch a bug and check the fix.">
 <meta property="og:image" content="https://sbrn3.github.io/project-kit/banner.png">
-<meta property="og:image:alt" content="The seven illustrated project-kit helpers, from the Planner to the Librarian.">
+<meta property="og:image:alt" content="Meet your AI crew at Little Project Club. Seven illustrated helpers, from the Planner to the Librarian.">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 42'%3E%3Cg stroke='%23141622' stroke-width='3'%3E%3Cpath d='M22 5v8'/%3E%3Ccircle cx='22' cy='5' r='3.5' fill='%23ffc21a'/%3E%3Crect x='2' y='12' width='40' height='28' rx='9' fill='white'/%3E%3C/g%3E%3Crect x='7' y='17' width='30' height='17' rx='6' fill='%232548f4'/%3E%3Cpath d='M16.5 23.5v4m11-4v4' stroke='white' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -389,16 +389,29 @@ details p{padding:0 1rem 1.25rem 0}
   @keyframes handover{0%{transform:translate(-40px,12px) rotate(-14deg)}45%{transform:translateY(-6px)}70%{transform:translate(40px,12px) rotate(14deg)}}
 }
 @media(max-width:47rem){.relay{max-width:16rem;margin:.2rem auto}}
-/* Start with one request and the small working page it could produce. */
-#start{display:grid;grid-template-columns:1.04fr 1fr;grid-template-areas:"ask sample" "crew sample" "tools tools";column-gap:clamp(2rem,5vw,4.5rem);align-items:start}
+/* Introduce the helpers before the reader tries their first change. */
+#start{display:grid;grid-template-columns:1.04fr 1fr;grid-template-areas:"team team" "ask sample" "crew sample" "tools tools";column-gap:clamp(2rem,5vw,4.5rem);align-items:start}
 #start>*{min-width:0}
-.comparison{grid-area:ask}
-.example-line{display:flex;gap:1rem;align-items:flex-start;padding-bottom:1.25rem}
-.example-line+.example-line,.meet-intro{padding-top:1.25rem;border-top:var(--rule)}
-.example-line>.icon{color:var(--blue);margin-top:.12rem;width:1.65rem;height:1.65rem}
+.club{grid-area:team;border-radius:1.15rem;background:var(--tint);margin-bottom:clamp(1.6rem,3vw,2.5rem)}
+.cast{display:flex;justify-content:center;gap:.5rem;padding:1.25rem 1rem;
+  background-image:linear-gradient(90deg,#5970c210 1px,transparent 1px),linear-gradient(#5970c210 1px,transparent 1px);background-size:1.4rem 1.4rem}
+.cast button{flex:1;min-width:0;padding:.6rem 0 .4rem;border-radius:.9rem;font-size:clamp(.78rem,1.45vw,1rem);font-weight:600;letter-spacing:-.02em}
+.cast button:hover{background:var(--card)}
+.cast button[aria-pressed=true]{background:var(--card);color:var(--blue);box-shadow:inset 0 0 0 2px var(--blue);font-weight:800}
+.cast svg{width:min(85%,7.5rem);margin:0 auto .45rem}
+.cast .scout{transform:rotate(-6deg) translateY(-4px)}
+.club-line,.club-line>div,.club-line a{display:flex;align-items:center;gap:.85rem}
+.club-line{justify-content:space-between;padding:1rem 1.4rem;border-radius:0 0 1.15rem 1.15rem;background:var(--paint);color:var(--white);font-weight:600}
+.club-line b{background:var(--gold);color:var(--print);padding:.2rem .65rem;border-radius:.35rem;text-transform:uppercase;letter-spacing:.055em;font-size:.765rem}
+.club-line a{font-size:.93rem;gap:.35rem;flex:none;min-height:1.8rem}
+.club-line a:hover{text-decoration:underline}
+.club-line a:focus-visible{outline-color:var(--gold)}
+.comparison{grid-area:ask;padding-bottom:1.35rem}
+.starts{width:fit-content;max-width:100%;margin:.9rem 0}
+#firstRequest blockquote{margin:.9rem 0 0;border-left:4px solid var(--gold);padding-left:1rem;font-weight:600}
+.meet-intro{padding-top:1.25rem;border-top:var(--rule)}
 #start h2{font-size:clamp(1.3rem,1.8vw,1.55rem);letter-spacing:-.04em;line-height:1.25}
 #start p{margin-top:.42rem;line-height:1.5;color:var(--soft)}
-#start .example-line p:first-of-type{font-weight:600;color:var(--ink);font-size:1.065rem}
 .meet-intro{grid-area:crew}
 .intro-actions{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem 1.55rem;margin-top:1.25rem}
 #showTools[aria-expanded=true] .icon{transform:rotate(180deg)}
@@ -448,19 +461,23 @@ details p{padding:0 1rem 1.25rem 0}
   body:not(.expanded) nav button{font-size:.965rem}
   .intro-actions{gap:.5rem 1rem}
   .intro-actions .action{padding-inline:1rem}
-  .example-line{gap:.7rem}
+  .cast{padding:.85rem .55rem;gap:.15rem}
   .picnic{align-self:start}
 }
 @media(max-width:54rem){
   body:not(.expanded) nav .icon{display:none}
-  #start .example-line p:first-of-type{font-size:1rem}
 }
 @media(max-width:47rem){
-  #start{grid-template-columns:minmax(0,1fr);grid-template-areas:"ask" "sample" "crew" "tools"}
+  #start{grid-template-columns:minmax(0,1fr);grid-template-areas:"team" "ask" "sample" "crew" "tools"}
   #start h2{font-size:1.18rem}
-  .example-line{padding-bottom:.95rem}
-  .example-line>.icon{width:1.25rem;height:1.25rem}
-  .example-line+.example-line{padding-top:.95rem}
+  .cast{flex-wrap:wrap;gap:.35rem 0;padding:.8rem .35rem}
+  .cast button{flex:0 0 25%;font-size:clamp(.64rem,2.88vw,.875rem);padding:.25rem 0 .35rem}
+  .cast svg{width:min(90%,5.25rem);margin-bottom:.2rem}
+  .club-line{display:grid;grid-template-columns:1fr auto;gap:.6rem;padding:.7rem 1rem .9rem;font-size:.96rem}
+  .club-line>div{display:contents}
+  .club-line b{justify-self:start}
+  .club-line a{grid-area:1/2;font-size:.81rem}
+  .club-line span{grid-column:1/-1}
   #start p{margin-top:.32rem}
   .meet-intro{border:0;padding-top:1.75rem}
   .primer{grid-template-columns:minmax(0,1fr);gap:1.35rem;margin-top:1.5rem;padding-top:1.35rem}
@@ -474,8 +491,7 @@ details p{padding:0 1rem 1.25rem 0}
   body:has(#start:not([hidden])) .intro{padding-block:1.4rem .65rem}
   body:has(#start:not([hidden])) .intro p{margin-top:.9rem}
   #start{padding-top:1.25rem}
-  .example-line{padding-bottom:.9rem}
-  .example-line+.example-line,.meet-intro{padding-top:.9rem}
+  .meet-intro{padding-top:.9rem}
   .intro-actions{margin-top:.9rem}
 }
 @media(max-width:22rem){
@@ -797,6 +813,15 @@ details p{padding:0 1rem 1.25rem 0}
   .links .action{padding-inline:.55rem;white-space:nowrap}
   .links{gap:.25rem}
 }
+@media(max-width:26rem){
+  .mast .wrap{gap:.35rem}
+  .brand{font-size:clamp(1rem,4.65vw,1.18rem);white-space:nowrap}
+  .brand svg{width:1.65rem}
+  .links .action .icon{display:none}
+  .links .action{padding-inline:.55rem;white-space:nowrap}
+  .links{gap:.15rem}
+  .club-line{padding-inline:.7rem}
+}
 /* Both levels share the same reading order. All detailed topics stay visible. */
 .topics,.reference{display:contents}
 .expanded nav{flex:1;justify-content:space-between;gap:.5rem 1rem}
@@ -906,14 +931,14 @@ details p{padding:0 1rem 1.25rem 0}
 <a class="skip" href="#guide">Skip to guide</a>
 <header class="mast">
   <div class="wrap">
-    <a class="brand" href="#start-here" aria-label="project-kit home">
+    <a class="brand" href="#start-here" aria-label="Little Project Club home">
       <svg viewBox="0 0 44 42" aria-hidden="true">
         <g stroke="var(--ink)" stroke-width="3"><path d="M22 5v8"/><circle cx="22" cy="5" r="3.5" fill="var(--gold)"/>
         <rect x="2" y="12" width="40" height="28" rx="9" fill="var(--white)" stroke="var(--print)"/></g>
         <rect x="7" y="17" width="30" height="17" rx="6" fill="var(--paint)"/>
         <path d="M16.5 23.5v4m11-4v4" stroke="white" stroke-width="3.5" stroke-linecap="round"/>
       </svg>
-      project-kit
+      Little Project Club
     </a>
     <div class="links">
       <button id="mode" class="circle"></button>
@@ -924,8 +949,8 @@ details p{padding:0 1rem 1.25rem 0}
 </header>
 <main class="wrap" id="guide" tabindex="-1">
   <div class="intro">
-    <h1>What is <span>agentic coding?</span></h1>
-    <p>You describe what you want in plain English. With your permission, an AI agent can plan the job, edit files and test its work. You decide what to keep.</p>
+    <h1>Meet your <span>AI crew</span></h1>
+    <p>An AI project kit for building your first app or website.</p>
     <svg class="flight" viewBox="0 0 320 138" aria-hidden="true" fill="none" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
       <path d="M5 107C68 144 152 60 112 50S88 142 205 85L220 78" stroke="var(--blue)" stroke-dasharray="7 8"/>
       <path d="M135 118q-7-5 1-10l4 1q2-10 10-10t10 9q11-1 9 10Z" fill="var(--card)" stroke="var(--blue)" stroke-width="1.8" opacity=".52"/>
@@ -976,7 +1001,7 @@ details p{padding:0 1rem 1.25rem 0}
     </svg>
   </div>
   <noscript>
-    <style>.bar,.intro-actions,.picnic,.tool-detail,#mode,.skip{display:none}#start{display:block}.comparison{max-width:38rem}</style>
+    <style>.bar,.intro-actions,.picnic,.tool-detail,#mode,.skip,.club,.starts{display:none}#start{display:block}.comparison{max-width:38rem}</style>
     <p>Enable JavaScript to try the checklist and meet the crew, or <a class="inline-link" href="https://github.com/sbrn3/project-kit#readme">read the guide on GitHub</a>.</p>
   </noscript>
   <div class="bar">
@@ -1081,22 +1106,28 @@ details p{padding:0 1rem 1.25rem 0}
     <div id="skillMenu" class="choices" role="group" aria-label="Choose a skill"></div>
     <article class="explain" id="skillAnswer"></article>
   </section>
-  <section id="start" aria-label="From chat to a working page">
-    <div class="comparison">
-      <div class="example-line">
-        <i data-icon="chat"></i>
-        <div>
-          <h2>Ask in a chat</h2>
-          <p>“What should I pack for a picnic by the river?”</p>
-          <p>The chat suggests a rug, sunscreen and an esky.</p>
-        </div>
+  <section id="start" aria-label="Meet the crew and try your first change">
+    <div class="club">
+      <div class="cast" role="group" aria-label="Choose a helper to hear their picnic story"></div>
+      <div class="club-line">
+        <div aria-live="polite" aria-atomic="true"><b id="speaker"></b><span id="saying"></span></div>
+        <a id="roleLink" href="#view-crew-inspector">Meet the Inspector <i data-icon="right"></i></a>
       </div>
-      <div class="example-line">
-        <i data-icon="file"></i>
-        <div>
-          <h2>Give an agent a job</h2>
-          <p>“Build a web page that counts the items I tick off.”</p>
-          <p>The agent can build the page, try the tick boxes and fix the counter if it gets stuck.</p>
+    </div>
+    <div class="comparison">
+      <h2>Where are you starting?</h2>
+      <div class="modes starts" role="group" aria-label="Choose a starting point">
+        <button aria-controls="fromDemo" aria-pressed="true">I’ve made a demo</button>
+        <button aria-controls="fromIdea" aria-pressed="false">I’ve got an idea</button>
+      </div>
+      <div id="firstRequest" aria-live="polite">
+        <div id="fromDemo">
+          <p>Made something in a Claude Artifact? Share a copy of the code with Claude Code or describe your demo. Tell the crew what you want to keep.</p>
+          <blockquote>“Here’s my picnic checklist. Keep my list and add a counter so I can see how many things I’ve packed. Show me the plan first.”</blockquote>
+        </div>
+        <div id="fromIdea">
+          <p>What’s one thing someone should be able to do on your app or website? Describe it in your own words.</p>
+          <blockquote>“I’d like a website for our walking group. Start with one page showing when and where we’re meeting. Show me the plan first.”</blockquote>
         </div>
       </div>
     </div>
@@ -1179,8 +1210,8 @@ details p{padding:0 1rem 1.25rem 0}
       </p>
     </article>
     <div class="meet-intro">
-      <h2>Where does project-kit fit?</h2>
-      <p>Project-kit gives your AI a crew of helpers. One plans the page with you, another builds it and a third checks that it works.</p>
+      <h2>Seven helpers. You make eight.</h2>
+      <p>Little Project Club gives your coding agent seven roles. You agree on a plan, the Builder makes a change and the Inspector checks it. Then you try it yourself.</p>
       <div class="intro-actions">
         <button id="meet" class="action">Meet the crew <i data-icon="right"></i></button>
         <button id="showTools" class="inline-link" aria-controls="tools" aria-expanded="false">What tools do I need? <i data-icon="down"></i></button>
@@ -1189,7 +1220,7 @@ details p{padding:0 1rem 1.25rem 0}
     <div class="primer" id="tools" hidden>
       <div>
         <h2>Choose one coding tool</h2>
-        <p>You can try agentic software development with any one of these tools. Each lets an AI agent work in a folder you choose.</p>
+        <p>Pick one of these tools. With your permission, its coding agent can work on the files in a project folder and check the result.</p>
         <div class="tool-guides" aria-label="Official setup guides">
           <a href="https://code.claude.com/docs/en/desktop-quickstart" target="_blank" rel="noopener">Claude Code <i data-icon="external"></i></a>
           <a href="https://learn.chatgpt.com/docs/quickstart" target="_blank" rel="noopener">Codex <i data-icon="external"></i></a>
@@ -1202,7 +1233,7 @@ details p{padding:0 1rem 1.25rem 0}
       </div>
       <div>
         <h2>What do I ask first?</h2>
-        <p>Start in an empty folder. Try <strong>“Make a picnic checklist I can open in my browser. Show me your plan first.”</strong> Once you’re happy, give the go-ahead and try the result yourself.</p>
+        <p>Follow the <a href="https://github.com/sbrn3/project-kit#quick-start-5-minutes">quick start</a> to set up the crew. In your new project, ask for a plan. If you have a demo, ask what the agent can reuse and what it needs to recreate.</p>
         <button class="inline-link tool-detail" data-to="setup" data-num="0">Explore tools &amp; setup <i data-icon="right"></i></button>
       </div>
     </div>
@@ -1374,7 +1405,7 @@ details p{padding:0 1rem 1.25rem 0}
   </section>
 </main>
 <footer class="wrap">
-  <span>project-kit · Interactive guide</span>
+  <span>Little Project Club · Interactive guide</span>
   <a href="https://github.com/sbrn3/project-kit">Project on GitHub <i data-icon="external"></i></a>
   <a href="https://github.com/sbrn3/project-kit#quick-start-5-minutes">Quick start <i data-icon="external"></i></a>
 </footer>
@@ -1576,7 +1607,7 @@ function robot(key,large=false){
   </svg>`;
 }
 
-// Existing project-kit character copy, report fields and expanded notes.
+// Little Project Club characters, report fields and expanded notes.
 const C=[
 ['owner','You','I have ideas. Then I have more ideas.','The only human. You approve every plan.'],
 ['planner','The Planner','Quick question. Well, twelve quick questions.','Asks what you want, then writes the plan and draws visual mockups.'],
@@ -1605,9 +1636,9 @@ const pages = {
   cases:['What if it ','goes wrong?','Pick a snag to see what the crew can fix and when they need your call.'],
   github:['The build ','queue','One pinned GitHub issue holds the work order. Separate issues track ideas and bugs.'],
   skills:['When to use ','skills','A skill gives instructions. A crew member carries them out. Choose a shortcut to see when it helps.'],
-  crew:['Meet your ','AI crew','Seven AI helpers plan, build and check your software.'],
+  crew:['Meet your ','AI crew','Pick a teammate to see what they do and how they work with you.'],
   story:['How they work ','together','The picnic checklist passes its first tests. Can the Inspector find the bug before it ships?'],
-  start:['What is ','agentic coding?','You describe what you want in plain English. With your permission, an AI agent can plan the job, edit files and test its work. You decide what to keep.'],
+  start:['Meet your ','AI crew',$('.intro p').textContent],
   steps:['The full ','workflow','Choose a stage to follow each decision, including the checks that send work back for another pass.'],
   notes:['Passing ','notes','See what the crew shares when a piece of work changes hands.'],
   why:['Why a ','crew?','What happens when one AI tries to do everything?'],
@@ -1615,6 +1646,42 @@ const pages = {
 };
 const underline='<svg viewBox="0 0 215 18" preserveAspectRatio="none" aria-hidden="true"><path d="M3 12Q93 -5 212 8Q128 5 64 15Q86 9 108 8L5 17Z" fill="var(--gold)"/></svg>';
 let page='start', detail=false, selected=1, phase=0, timer=null, current=0;
+const picnicLines={
+  planner:'When you open the list tomorrow, should it remember what you packed?',
+  foreman:'Let’s get the counter working first. We can add a reset button next.',
+  builder:'The counter can add up. Time to connect it to the checklist.',
+  inspector:'Twelve tests passed. I tried the button anyway.',
+  scout:'Found the bit that counts the ticks. Want to see it?',
+  proofreader:'What if you tap the words “Picnic rug” instead of the box?',
+  librarian:'I saved our place. The counter works. Shall we plan the next change?'
+};
+$('.cast').innerHTML=C.slice(1).map(([key,name],i)=>
+  `<button data-role="${i+1}">${robot(key)}${name.replace('The ','')}</button>`).join('');
+function introduce(i){
+  const [key,name]=C[i];
+  all('.cast button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.role)===i));
+  $('#speaker').textContent=name.replace('The ','');
+  $('#saying').textContent='“'+picnicLines[key]+'”';
+  $('#roleLink').href='#view-crew-'+key;
+  $('#roleLink').innerHTML='Meet '+name.replace('The ','the ')+' '+icon('right');
+}
+all('.cast button').forEach(b=>b.onclick=()=>introduce(Number(b.dataset.role)));
+introduce(4);
+$('#roleLink').onclick=e=>{
+  if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+  e.preventDefault();
+  selected=Number($('.cast [aria-pressed="true"]').dataset.role);
+  visit('crew',false);
+};
+const starts=all('.starts button');
+function chooseStart(button){
+  starts.forEach(b=>{
+    b.setAttribute('aria-pressed',b===button);
+    document.getElementById(b.getAttribute('aria-controls')).hidden=b!==button;
+  });
+}
+starts.forEach(b=>b.onclick=()=>chooseStart(b));
+chooseStart(starts[0]);
 $('.picnic-art').insertAdjacentHTML('beforeend',['planner','builder','inspector'].map(key=>robot(key)).join(''));
 function showPacking(){
   const items=all('.picnic-body input');
@@ -1811,7 +1878,7 @@ function go(id){
   page=id;
   const [lead,end,desc]=id==='crew'&&detail?
     ['Crew ','responsibilities','Choose a role to see its brief, limits, handover and the evidence it produces on the picnic project.']:pages[id];
-  document.title=lead+end+' · project-kit';
+  document.title=lead+end+' · Little Project Club';
   $('h1').innerHTML=lead+'<span>'+end+underline+'</span>';
   $('.intro p').textContent=desc;
   all('section').forEach(s=>s.hidden=s.id!==id);

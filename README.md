@@ -1,14 +1,16 @@
-# project-kit
+# Little Project Club
 
-[![Meet the seven helpers behind project-kit and try the interactive guide](docs/banner.png)](https://sbrn3.github.io/project-kit/)
+[![Meet your AI crew at Little Project Club. Explore the seven helpers and try a working picnic checklist.](docs/banner.png)](https://sbrn3.github.io/project-kit/)
 
-**Give your AI a job, agree on the plan and see how it checked the result.** Project-kit gives Claude Code, Codex or Antigravity a shared set of instructions for building software. You decide what to build. The crew works in small steps and leaves a record you can pick up in another session.
+**An AI project kit for building your first app or website.**
+
+Got a demo you love and want to keep building it? Starting with an idea? Little Project Club gives Claude Code, Codex or Antigravity instructions for seven roles. Tell the Planner what you want, agree on one small change and try it yourself. The crew leaves notes so you can pick up where you left off.
 
 [Try the picnic checklist](https://sbrn3.github.io/project-kit/) · [Meet the crew](https://sbrn3.github.io/project-kit/#view-crew) · [Explore the design philosophy](https://sbrn3.github.io/project-kit/#detailed)
 
 ## New to agentic coding?
 
-Ask a chat what to pack for a picnic and you might get a list. Give a coding agent access to a project folder and it can turn that list into a page, tick the boxes and check the count.
+A coding agent can work on the files in a project folder with your permission. You describe the result you want in plain English. The Builder makes the change and the Inspector tries it. You decide what to keep.
 
 [Follow the animated handover](https://sbrn3.github.io/project-kit/#view-story) to see why the counter stayed at zero after 12 tests passed. The [Builder and Inspector reports](https://sbrn3.github.io/project-kit/#handoffs-7) show what each helper actually checked. The example runs in your browser without installing the kit or connecting a GitHub account.
 
@@ -26,15 +28,23 @@ Choose **one** coding tool. You'll also need Git and, for the shortcut installer
 2. **Choose how to start.**
 
    - **Claude Code** — Run `python scripts/install.py` from the kit folder. This creates shortcuts in `~/.claude/skills/` that point back to this copy of the kit. Keep it in place. In the folder where you keep projects, ask Claude Code to run `/new-project`.
-   - **Codex or Antigravity** — Open the kit folder and ask your agent to follow [`skills/new-project/SKILL.md`](skills/new-project/SKILL.md). For example, “Read the new-project skill and help me create a project called picnic alongside project-kit. Ask me about the setup first.”
+   - **Codex or Antigravity** — Open the kit folder and ask your agent to follow [`skills/new-project/SKILL.md`](skills/new-project/SKILL.md). For example, “Read the new-project skill and use Little Project Club to create a project called picnic alongside this folder. Ask me about the setup first.”
 
 3. **Choose what to create.** The setup questions cover your project, devices, privacy and checks. You can keep the project local. Creating a GitHub repository and a pinned Build queue issue is optional.
 
-4. **Open the new project folder** and try this request.
+4. **Open the new project folder** and choose a starting point.
+
+   **I’ve made a demo.** If you made a [Claude Artifact](https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them), share a copy of the code with Claude Code or describe how it works. Keep your original. Try this request.
+
+   > Here’s my picnic checklist. Keep my list and add a counter so I can see how many things I’ve packed. Tell me what you can reuse and show me the plan before changing any files.
+
+   **I’ve got an idea.** Start with one thing you want to try.
 
    > Plan a picnic checklist I can open in my browser. It should count the items I tick and start fresh when I reload. Show me the plan before changing any code.
 
    Use `/grill` for open questions or `/plan` for a clear change. If your tool doesn't recognise a shortcut, ask it to read the matching `.agents/skills/<name>/SKILL.md` in your project.
+
+5. **Try it yourself.** Once you’re happy with the plan, ask the crew to build it and show you how to open it. Tick “Picnic rug”. Does the count go from zero to one? Untick it and check again.
 
 [See how the tools fit together](https://sbrn3.github.io/project-kit/#setup-1) · [Explore a local-only setup](https://sbrn3.github.io/project-kit/#queue-8)
 

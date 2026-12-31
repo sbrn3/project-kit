@@ -1,4 +1,4 @@
-"""Deploy project-kit skill pointers into ~/.claude/skills.
+"""Deploy Little Project Club skill pointers into ~/.claude/skills.
 
     python scripts/install.py          write pointer skills into ~/.claude/skills
     python scripts/install.py --check  report drift; exit 1 if any
