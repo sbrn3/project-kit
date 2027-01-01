@@ -44,7 +44,7 @@ This gives the project:
 - `.agents/skills/README.md`
 - `.claude/agents/`: `slice-builder.md`, `slice-builder-hard.md`, `proofreader.md`, `librarian.md`, `scout.md`
 
-- **Device guide:** if Step 1 named test devices/targets or protected hardware, add a concise `docs/agents/device.md` starter with those rules (never touch real-user devices/data, how to launch/reset the safe target, synthetic data only). Otherwise remove the `docs/agents/device.md` pointer from `AGENTS.md` and `docs/agents/foreman.md`.
+- **Device guide:** for a web app used on desktop and phone, or if Step 1 identified test targets or protected hardware, copy `project-template/docs/agents/device.md` and fill in the project's targets, launch/reset steps, and privacy rules. Remove sections that do not apply. For projects without an applicable target, omit the guide and remove its references from `AGENTS.md` and `docs/agents/foreman.md`.
 - Fill every `{{…}}` placeholder: project name, today's date, stack, gate command, privacy rule, protected targets/mechanisms, queue issue number, and owner GitHub login. Leave a placeholder only where the fact is genuinely unknown, and call it out in the report.
 - Add stack-specific ignores (dependencies, build output) to `.gitignore`.
 

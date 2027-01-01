@@ -110,7 +110,8 @@ method then. Don't wait for the owner to ask, or for the worker to finish.
 Check a slice on the test target right away when it changes how things render or run: new
 native/runtime code, performance, or key layout/flows. A slice that only adds more of the
 same content may share a later Inspector run; record the deferral in `PROGRESS.md`, as
-`exec.md` allows. When the Foreman's context runs low, hand over through Taking over
+`exec.md` allows. For a web UI used on desktop and phone, follow the
+[test target guide](device.md). When the Foreman's context runs low, hand over through Taking over
 instead of continuing.
 
 **When a failure won't yield.** After two fix-and-recheck rounds fail on the same symptom,
