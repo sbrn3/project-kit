@@ -9,13 +9,15 @@ Use the workflow from the first request. Follow the matching `SKILL.md` under `.
 
 | What the owner asks | First action |
 |---|---|
-| “Where did we leave off?” | Use `catch-me-up` in read-only mode. |
+| “Where did we leave off?” | Use `catch-me-up`. It opens an Architect (planning) session. |
 | “Help me work out what this should do.” | Use `grill` to settle the scope and open decisions. |
 | “Plan this” or a request for a new feature, fix, or refactor | Use `plan` and get approval before editing product code. |
-| “Continue the approved build.” | Follow [Orchestration](#orchestration) to find the active slice. |
+| “Be the Foreman” or “Continue the approved build.” | Use `foreman` to check ownership and resume the active slice. |
 | “Wrap up this side task.” | Use `wrap-up` to verify the work and update the affected records. |
 
 Answer standalone questions and requests to read the docs directly.
+
+**Send a scout for big lookups.** When a question will take a lot of reading or searching and you only need the answer, send a `scout` (a low-cost, read-only worker) and work from what it returns. Read it yourself when it is one or two known files, or files you are about to edit. This applies in every session, and counts as the owner asking for the worker.
 
 ## Hard rules
 
@@ -33,7 +35,7 @@ Answer standalone questions and requests to read the docs directly.
 
 ## Orchestration
 
-- Keep one Foreman session for builds. In a separate planning session, get the owner's approval and hand the plan to that Foreman.
+- Keep one Foreman session for builds. In a separate Architect session, get the owner's approval and hand the work to that Foreman. The Architect never builds.
 - Read the [Foreman guide](docs/agents/foreman.md) for build state, authority, handoffs, and worker reports.
 - Workers read the plan’s `exec.md` protocol and assigned slice. Workers never commit and need a Foreman assignment to use a shared test target.
 

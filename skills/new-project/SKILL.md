@@ -1,12 +1,12 @@
 ---
 name: new-project
-description: Stand up a brand-new project directory with the split role rulebook, 6 worker definitions, 9 active workflow skills, and optional GitHub Build queue setup. Use when the user says "/new-project", "set up a new project", "scaffold a project", "start a new repo", or "add the standard skills and docs to this directory". For documenting an EXISTING codebase, use the built-in /init instead.
-version: 3.2.0
+description: Stand up a brand-new project directory with the split role rulebook, 7 worker definitions, 10 active workflow skills, and optional GitHub Build queue setup. Use when the user says "/new-project", "set up a new project", "scaffold a project", "start a new repo", or "add the standard skills and docs to this directory". For documenting an EXISTING codebase, use the built-in /init instead.
+version: 3.4.0
 ---
 
 # new-project
 
-Scaffold a fresh project with Little Project Club. The kit root (`<kit>` below) is two levels up from the directory containing this skill, usually the `project-kit` folder. Set up the directory, git, the split rulebook, 6 workers, 9 active workflow skills and an optional GitHub Build queue. To document an existing codebase, use the built-in `/init` instead.
+Scaffold a fresh project with Project Kit. The kit root (`<kit>` below) is two levels up from the directory containing this skill, usually the `project-kit` folder. Set up the directory, git, the split rulebook, 7 workers, 10 active workflow skills and an optional GitHub Build queue. To document an existing codebase, use the built-in `/init` instead.
 
 ## 1. Confirm the essentials (one round of questions)
 
@@ -50,10 +50,10 @@ This gives the project:
 - Keep the filled `AGENTS.md` at 60 lines or fewer. Put setup and run commands in `README.md`, name the verification gate in `AGENTS.md` (or say there is no gate yet), and link to longer device or Foreman procedures. If a scaffolder already made an `AGENTS.md`, merge the applicable workflow rules without discarding its project-specific instructions.
 - Add stack-specific ignores (dependencies, build output) to `.gitignore`.
 
-## 4. Copy only the 9 active skills that fit the stack
+## 4. Copy only the 10 active skills that fit the stack
 
-Copy from `<kit>/skills/` into `<dir>/.agents/skills/` **only** from the 9 active skills:
-`catch-me-up`, `grill`, `plan`, `code-review`, `wrap-up`, `dev`, `level-up-ui`, `visual-surgery`, `improve-codebase-architecture`.
+Copy from `<kit>/skills/` into `<dir>/.agents/skills/` **only** from the 10 active skills:
+`catch-me-up`, `foreman`, `grill`, `plan`, `code-review`, `wrap-up`, `dev`, `level-up-ui`, `visual-surgery`, `improve-codebase-architecture`.
 
 Never copy `new-project`, which is global only.
 
@@ -62,7 +62,7 @@ Skip what cannot apply:
 - No runnable app or dev server: skip `dev`. If the need for UI or dev tooling is undecided, keep the relevant skills unadapted.
 
 Adapt the copied files so each invocation needs no translation:
-- **Stack known:** replace `{{STACK}}`, `{{GATE}}`, `{{HOTSPOTS}}`, `{{PROTECTED_MECHANISMS}}`, `{{QUEUE_ISSUE}}`, `{{DESIGN_TOKENS}}`, `{{HARD_RULES}}`, and `{{PROTECTED_TARGET}}` across the copied skills (including `references/` and `templates/`) and all 6 workers in `.claude/agents/`. Delete guidance that cannot apply. If live checks need browser or device tools, add them to the `tools` line in `inspector.md`.
+- **Stack known:** replace `{{STACK}}`, `{{GATE}}`, `{{HOTSPOTS}}`, `{{PROTECTED_MECHANISMS}}`, `{{QUEUE_ISSUE}}`, `{{DESIGN_TOKENS}}`, `{{HARD_RULES}}`, and `{{PROTECTED_TARGET}}` across the copied skills (including `references/` and `templates/`) and all 7 workers in `.claude/agents/`. Delete guidance that cannot apply. If live checks need browser or device tools, add them to the `tools` line in `inspector.md`.
 - **Stack undecided:** mark a skill's row `no` if it still needs adaptation and adapt the skill the first time it is used.
 
 Update `.agents/skills/README.md`'s **Active skills** table: remove any skipped skills and mark each kept row's `Adapted?` column.

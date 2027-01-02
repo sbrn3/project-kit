@@ -1,10 +1,10 @@
-# Little Project Club
+# Project Kit
 
-[![Meet your AI crew at Little Project Club. Explore the seven helpers and try a working picnic checklist.](docs/banner.png)](https://sbrn3.github.io/project-kit/)
+[![Project Kit. Meet your AI crew. Explore the seven helpers and try a working picnic checklist.](docs/banner.png)](https://sbrn3.github.io/project-kit/)
 
 **An AI project kit for building your first app or website.**
 
-Got a demo you love and want to keep building it? Starting with an idea? Little Project Club gives Claude Code, Codex or Antigravity instructions for seven roles. Tell the Planner what you want, agree on one small change and try it yourself. The crew leaves notes so you can pick up where you left off.
+Got a demo you love and want to keep building it? Starting with an idea? Project Kit gives Claude Code, Codex or Antigravity instructions for seven roles. Tell the Architect what you want, agree on one small change and try it yourself. The crew leaves notes so you can pick up where you left off.
 
 [Try the picnic checklist](https://sbrn3.github.io/project-kit/) · [Meet the crew](https://sbrn3.github.io/project-kit/#view-crew) · [Explore the design philosophy](https://sbrn3.github.io/project-kit/#detailed)
 
@@ -24,7 +24,7 @@ Choose **one** coding tool. You'll also need Git and, for the shortcut installer
 2. **Choose how to start.**
 
    - **Claude Code** — Run `python scripts/install.py` from the kit folder. This creates shortcuts in `~/.claude/skills/` that point back to this copy of the kit. Keep it in place. In the folder where you keep projects, ask Claude Code to run `/new-project`.
-   - **Codex or Antigravity** — Open the kit folder and tell your agent “Use Little Project Club to start a picnic checklist app alongside this folder.” The agent should start by reading and following [`skills/new-project/SKILL.md`](skills/new-project/SKILL.md) in the same session.
+   - **Codex or Antigravity** — Open the kit folder and tell your agent “Use Project Kit to start a picnic checklist app alongside this folder.” The agent should start by reading and following [`skills/new-project/SKILL.md`](skills/new-project/SKILL.md) in the same session.
 
 3. **Answer the remaining setup questions.** The skill asks about the project, devices, and privacy. You can leave the technology undecided and keep the project local.
 
@@ -57,7 +57,8 @@ A **skill** gives instructions for a task. A **role** says who carries it out an
 | What you want to do | Skill | What you get |
 | --- | --- | --- |
 | Start a new project | [`/new-project`](skills/new-project/SKILL.md) | A project folder, shared rules, worker definitions and the skills that fit your project. |
-| Remember where you left off | [`/catch-me-up`](skills/catch-me-up/SKILL.md) | A read-only briefing by default, including what shipped, what is active and what needs you. |
+| Remember where you left off | [`/catch-me-up`](skills/catch-me-up/SKILL.md) | A planning brief: what shipped, where each plan is up to, what needs you and what to plan next. |
+| Open or close the build session | [`/foreman`](skills/foreman/SKILL.md) | A check for anything that would stop the build, then the next approved slice. |
 | Work through a rough idea | [`/grill`](skills/grill/SKILL.md) | Questions that settle the scope, vocabulary and important decisions. |
 | Agree on a change | [`/plan`](skills/plan/SKILL.md) | A plan sized to the change, with a way to check the result. |
 | Explore a new visual direction | [`/level-up-ui`](skills/level-up-ui/SKILL.md) | A design proposal and, where useful, a mockup for review. |
@@ -69,11 +70,11 @@ A **skill** gives instructions for a task. A **role** says who carries it out an
 
 ## How a feature goes from idea to shipped
 
-You work with the **Planner** to settle the scope and approve the plan. The **Foreman** coordinates the build and relays the results. It comes back to you if a decision changes the approved scope, an action needs permission, or a check needs your judgement. The other helpers work through those two sessions.
+You work with the **Architect** to settle the scope and approve the plan. The **Foreman** coordinates the build and relays the results. It comes back to you if a decision changes the approved scope, an action needs permission, or a check needs your judgement. The other helpers work through those two sessions.
 
 Follow the [picnic example step by step](https://sbrn3.github.io/project-kit/#workflow-1) or see [the full workflow](https://sbrn3.github.io/project-kit/#steps-1).
 
-1. **Agree on the outcome.** The Planner asks whether the page should remember ticks after a refresh. You choose a fresh list each time. Saving ticks remains a separate idea.
+1. **Agree on the outcome.** The Architect asks whether the page should remember ticks after a refresh. You choose a fresh list each time. Saving ticks remains a separate idea.
 2. **Build one small change.** The Foreman gives the Builder [a brief](https://sbrn3.github.io/project-kit/#handoffs-2) with allowed files and checks. The Builder tests the maths and flags an interaction it hasn't tried.
 3. **Check the running page.** The Inspector taps “Picnic rug” on a safe test target. The box changes, but the count stays at zero. The Foreman records the [failed check](https://sbrn3.github.io/project-kit/#queue-4).
 4. **Fix and recheck.** The Builder adds a test for the tap, then fixes the counter. The Inspector tries the original failure and related actions. [See what happens after two failed repairs](https://sbrn3.github.io/project-kit/#cases-5).
@@ -86,11 +87,11 @@ For small changes (C0–C1), the plan can stay in chat. Larger changes (C2–C4)
 
 ## Meet the crew
 
-The [crew guide](https://sbrn3.github.io/project-kit/#detail-crew) shows each role's brief, boundaries and example work. The Planner and Foreman are coordinating roles. A tool can give a worker a fresh context through a subagent or a separate session.
+The [crew guide](https://sbrn3.github.io/project-kit/#detail-crew) shows each role's brief, boundaries and example work. The Architect and Foreman are coordinating roles. A tool can give a worker a fresh context through a subagent or a separate session.
 
 | Role | Responsibility |
 | --- | --- |
-| [Planner](skills/plan/SKILL.md) | Turns the request into an agreement you can approve. |
+| [Architect](skills/plan/SKILL.md) | Turns the request into an agreement you can approve. An [Architect worker](project-template/.claude/agents/architect.md) drafts fixes for bugs a build finds. |
 | [Foreman](project-template/docs/agents/foreman.md) | Coordinates the queue, delegates one slice at a time and verifies the evidence before acting. |
 | [Builder](project-template/.claude/agents/slice-builder.md) | Changes the assigned files and runs tests. A [second variant](project-template/.claude/agents/slice-builder-hard.md) handles tricky slices. |
 | [Inspector](project-template/.claude/agents/inspector.md) | Tries the running build against the plan and reports passes, failures and anything it couldn't check. |
@@ -115,7 +116,7 @@ You choose the order. On GitHub, the Foreman updates the pinned **Build queue** 
 
 | Path | What it contains |
 | --- | --- |
-| [`skills/`](skills/) | The setup skill and nine shared workflow skills. |
+| [`skills/`](skills/) | The setup skill and ten shared workflow skills. |
 | [`project-template/`](project-template/) | The [shared rulebook](project-template/AGENTS.md), worker definitions, Foreman instructions and starter documents. |
 | [`docs/`](docs/) | The [interactive guide](https://sbrn3.github.io/project-kit/) and README banner. |
 | [`scripts/install.py`](scripts/install.py) | The shortcut installer for Claude Code. |

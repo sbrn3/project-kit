@@ -1,12 +1,13 @@
 # Skills
 
-Copied from Little Project Club on {{DATE}}. If a skill's row says no, adapt it on first use and mark it yes. For everyday requests, see [Start here](../../AGENTS.md#start-here).
+Copied from Project Kit on {{DATE}}. If a skill's row says no, adapt it on first use and mark it yes. For everyday requests, see [Start here](../../AGENTS.md#start-here).
 
 ## Active skills
 
 | Skill | Adapted? |
 |---|---|
 | [catch-me-up](catch-me-up/SKILL.md) | {{yes / no}} |
+| [foreman](foreman/SKILL.md) | {{yes / no}} |
 | [grill](grill/SKILL.md) | {{yes / no}} |
 | [level-up-ui](level-up-ui/SKILL.md) | {{yes / no}} |
 | [plan](plan/SKILL.md) | {{yes / no}} |

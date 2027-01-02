@@ -1,80 +1,70 @@
 ---
 name: catch-me-up
-description: Orient a new session from live git, worktree, issue, CI, and plan-ledger facts, and hand back a short brief. Read-only by default; `--fix` also repairs stale docs, relabels feature-request bugs as ideas, re-triages ideas, and batches real bugs.
-version: 2.0.0
+description: Open an Architect (planning) session with a short brief on what changed, where each plan is up to, what needs the owner and what is worth planning next. Changes no files, apart from clearing bug drafts the owner has answered; may leave one note for the Librarian. Build sessions use `foreman` instead.
+version: 3.1.0
 disable-model-invocation: true
 ---
 
 # Catch me up
 
-Facts come from the repo's script or live git/GitHub checks; this skill adds judgement.
-Default mode is read-only and should finish in well under a minute.
+There are two kinds of session. The **Architect** shapes and approves work: `catch-me-up` →
+`grill` if the idea is unclear → `plan` → owner approval → hand over. The **Foreman** builds it,
+starting with `foreman`. This skill opens an Architect session.
+
+It edits no files, branches or issues, apart from Section 4. Don't fix what you find. Section 3 passes it on.
 
 ## 1. Facts
 
-If the repo has a deterministic catch-me-up script (for example `scripts/catch-me-up.mjs`
-or `.py`), run it and treat its output as true — do not re-run commands it already covers.
+If the repo has a catch-me-up script (for example `scripts/catch-me-up.mjs` or `.py`), run it and
+treat its output as true. Don't repeat commands it already covers.
 
 Otherwise, gather facts directly:
+- If `origin` is configured, fetch it, then compare `HEAD` with `origin/main` in both directions.
+- Run `git status --short`, `git log --oneline -10` and `git worktree list`, then
+  `git -C <path> status --short` for other worktrees. Look in each for plans not yet on `main`.
+- Read `docs/plans/bug-drafts.md` in any worktree that has it.
 - Read `STATUS.md`, `docs/plans/README.md`, and the newest 2–3 entries of `JOURNAL.md`.
-- If the project uses Git, run `git status --short` and `git worktree list`, then
-  `git -C <path> status --short` for other worktrees. Read `git log --oneline -10` if `HEAD` exists.
-- If `origin` is configured, fetch it. If both refs exist, run `git log --oneline HEAD..origin/main`
-  and `git log --oneline origin/main..HEAD`.
-- If the project uses GitHub, run `gh issue list --state open --limit 30` and read the Build
-  queue issue if one is configured in `docs/agents/foreman.md`. Without a queue, take the
-  current plan from the ledger.
-- If your tool can list other active sessions, note related ones without messaging or
-  waiting on them.
+- If the project uses GitHub, run `gh issue list --state open --limit 100` and read the body and
+  owner comments of the Build queue issue if `docs/agents/foreman.md` names one. A `Handoff:` with
+  no queue row is waiting for the Foreman. Without a queue, take the current plan from the ledger.
 
 Read `AGENTS.md` from `origin/main` if that copy exists and your branch copy may be stale.
 
-## 2. Brief (hard cap ~180 words)
+If your tool can list other active sessions, note related ones without messaging or waiting on
+them.
 
-Only these sections. No preamble. One clause per bullet. Empty section → "none".
+## 2. Brief (at most 180 words)
 
-- **State** — up to 3 bullets: branch, what shipped last, anything dirty, divergent, or
-  failing in CI.
-- **Orchestration** — the Build queue's `Foreman:`/`Now:` lines and next plan (if
-  used), plus any other active sessions.
-- **Doc drift** — count plus the one or two that matter; mention `--fix`.
-- **Bugs** — one line per open issue: `#n title — <=10-word read`, marking any that look
-  like feature requests; skip the `orchestration`-labelled issue.
+Use only these sections, with one clause per bullet and no preamble. Write "none" for an empty one.
+
+- **Ready for you**: bug fixes to approve, marking protected ones, and questions to answer, each
+  with its recommended answer. Not counted in the 180 words.
+- **Since last time** — up to 3 bullets: what shipped, and anything failing, diverged or unsaved.
+- **Plans** — each plan in hand and its next step (grill, plan, approve or hand over), then those
+  waiting for the Foreman, then what is being built.
+- **Worth planning** — open issues counted by group label if the project has them, then the top 3 by
+  harm or value, each with its number and a reason of at most 10 words. Skip any that a plan
+  already covers.
 - **Needs the owner** — how many items `STATUS.md` lists, and the one that matters most.
-- **Next** — one recommended action. At most one alternative.
+- **Next** — one action for this session: grill, plan, approve, hand over or an owner check. At
+  most one alternative.
 
-## Work in the background by default
+Never suggest building, or running `foreman`, in this session. Work that is ready to build belongs
+under **Plans** as waiting for the Foreman. If the queue says `Foreman: none`, say there that no
+build session is open.
 
-For the rest of the session, delegate every investigation, measurement, build, gate, check,
-and review to a fresh background worker or subagent (the cheapest role that fits) so the
-main chat stays free for the owner's questions, decisions, and short reports. Run only
-quick read-only status calls inline.
+List every open issue only if the owner asks.
 
-Stop here unless the user ran `/catch-me-up --fix` or asks for triage.
+## 3. Note for the Librarian
 
-## 3. `--fix` — repair and triage (writes allowed)
+If records are wrong (a fixed issue still open, a stale ledger row, a feature request labelled as a
+bug), leave one note as `docs/agents/foreman.md` → **Notes for the Librarian** describes. Check each
+point first and skip anything already noted. A handoff the Foreman hasn't picked up yet isn't an
+error. End the brief with one line saying what you noted. Without a Build queue, tell the owner
+instead.
 
-Only on a branch that starts at current `origin/main` (a fresh `docs/…` or `chore/…` branch
-in its own worktree, or an up-to-date `main` checkout). Never write these docs on an
-unrelated feature branch — each worktree would drift its own copy. If no suitable checkout
-exists, say so and stop.
+Never put real user data or secrets in the brief, a note or a command.
 
-1. **Doc drift.** Flip landed items in `docs/plans/README.md` to `shipped` with evidence
-   inline, add a plan folder's missing row or remove a duplicate row, and drop a `STATUS.md`
-   "Needs the owner" line that is done. Re-word surrounding prose the flip makes false.
-   Flag anything ambiguous instead of guessing. Don't touch app code, branches, or hard rules.
-2. **Feature requests out of the bug list.** For each open issue describing a new capability
-   with no broken behaviour behind it, keep it open as an idea:
-   `gh issue edit <n> --remove-label bug --add-label enhancement`.
-   Flag borderline cases instead of relabelling. **Never** reclassify, comment on, or close
-   an `orchestration`-labelled issue.
-3. **Re-triage the ideas.** Order open `enhancement` issues by leverage and dependency and
-   group related ones into batches that could each ship as one plan. Report the order in the
-   brief; don't edit the issues or the queue. The owner sets the build order.
-4. **Batch the real bugs** into 2–4 groups by shared surface or root cause: issue numbers,
-   one-line theme, size (S/M/L), and whether each fits an active plan.
+## 4. The owner's reply on bug drafts
 
-Add to the brief: **Docs fixed**, **Reclassified** (`#n → enhancement`), **Idea order**,
-**Bug batches**. The cap rises to ~250 words.
-
-Never expose real user data or secrets in the brief or in any command.
+Hand over, and clear the drafts, as step 6 of `docs/agents/foreman.md` → Planning the bugs a build finds describes.
