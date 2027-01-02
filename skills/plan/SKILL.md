@@ -1,7 +1,7 @@
 ---
 name: plan
 description: Grade and design a change before writing any code. Produces proportionate artifacts, from a brief in-chat scope up to an owner-facing HTML plan backed by exact file recipes, vertical slices with a worker each, Smart Review and verification.
-version: 6.0.0
+version: 6.1.0
 disable-model-invocation: true
 ---
 
@@ -27,7 +27,7 @@ Shared hotspots (count toward the slice budget): {{HOTSPOTS — list the repo's 
 
 ## Before Phase 1
 
-Read `AGENTS.md` and `git status`, run `git fetch origin` if a remote exists, and check the branch against `origin/main` (`git log --oneline HEAD..origin/main`). For C2+ also read `STATUS.md`, related GitHub issues and `JOURNAL.md` entries, `docs/plans/README.md`, `docs/CONTEXT.md`, and any linked spec. Reuse an existing `docs/plans/<slug>/` folder and its companion files (`grill-summary.md`, `level-up.md`, `mockup.html`); their confirmed decisions are inputs, not questions.
+Read `AGENTS.md`. If the project uses Git, check `git status`, fetch `origin` if configured, and compare to `origin/main` if both refs exist (`git log --oneline HEAD..origin/main`). For C2+ read `STATUS.md`, relevant `JOURNAL.md` entries, `docs/plans/README.md`, `docs/CONTEXT.md`, and any linked spec. Read related GitHub issues if GitHub is configured. Reuse the plan's notes and mockups under `docs/plans/<slug>/`, including decisions already confirmed.
 
 ## Phase 1 — Intent
 
@@ -37,7 +37,7 @@ Settle repo facts by inspection. Ask (one question at a time, or a structured qu
 
 Trace the real screens, data flow, tests, schemas, and external boundaries; cite paths and stable symbols. Keep the stack: no new framework, state library, or broad abstraction without an explicit decision. UI work: read the project's design tokens ({{DESIGN_TOKENS}}) yourself. Protected mechanisms carry `AGENTS.md` hard rules forward as explicit gates. Include any contract or inventory tests that read source files by path as callers.
 
-**Queue check (C3-C4 only).** Skip it for C0-C2. If the project uses a Build queue issue (#{{QUEUE_ISSUE}}), compare the plan with every unshipped plan in the queue (reading each plan from the branch and commit in its row) plus the work in progress on the `Now:` branch. Look for shared files and symbols, the same screen or behaviour changed twice, something this plan relies on that another removes, something another plan builds that this one can reuse, and competing migration or key names. Record it in `exec.md` § Queue fit (one row per plan that matters, then name the rest as clear) with a recommended queue position and why. A contradiction between plans is the owner's decision: ask before approval. Read the issue only; never edit it. Repeat the check just before handing over if the queue has changed.
+**Queue check (C3-C4 only).** If the project uses a Build queue issue, find it in `docs/agents/foreman.md`. Compare the plan with every unshipped plan in the queue (reading each plan from the branch and commit in its row) plus the work in progress on the `Now:` branch. Look for shared files and symbols, the same screen or behaviour changed twice, something this plan relies on that another removes, something another plan builds that this one can reuse, and competing migration or key names. Record it in `exec.md` § Queue fit (one row per plan that matters, then name the rest as clear) with a recommended queue position and why. A contradiction between plans is the owner's decision: ask before approval. Read the issue only; never edit it. Repeat the check just before handing over if the queue has changed.
 
 ## Phase 3 — Requirements
 
@@ -46,6 +46,8 @@ Numbered stories, `<N>. As a <actor>, I want <behaviour>, so that <benefit>.`, p
 ## Phase 4 — Aesthetics `[UI only]`
 
 Extract the current surface (tokens, typography, spacing, colour, components and states, depth, motion) from the project's design tokens and style layer, or mark rows N/A with a reason. Then the direction questions (feel; pressed/focus/loading/empty/error; small and large text scale; reduced motion), then at least three structurally different directions in `docs/plans/<slug>/mockup.html` with synthetic data, achievable with the project's UI stack. `templates/mockup-template.html` is a starter only. If a grill or level-up already approved a direction, or the change extends an existing page grammar, reuse it and record that. Do not start Phase 5 until the user has a direction.
+
+**Capture reference screenshots for every C2+ UI plan.** Once the direction is chosen, including a reused design, render the synthetic `mockup.html` and save reference pictures during planning. Follow [references/screenshots.md](references/screenshots.md). Cover each main screen at phone and desktop widths, plus distinct workflow states and relevant edge cases. Choose coverage by what changes on screen. Verify the final set against the approved design before handoff. Mockup approval alone does not authorize a build.
 
 ## Phase 5 — Recipe
 
@@ -59,15 +61,19 @@ Tag every check `auto`, `in_use` or `you` in `docs/plans/<slug>/checks.json`: `i
 
 An itemised manual checklist is mandatory only when `AGENTS.md` → Verification policy asks for one: put it in the last slice of `exec.md` with every action and observable result, including failure and retry. Live checks run on a safe test target only, never a protected real-user device or production environment, with synthetic data. Visual `[UI only]`: compare against the approved mockup at narrow and wide viewports, reduce motion on. C4: independent post-build audit against `plan.html` + `exec.md`.
 
+For each UI slice, name its reference pictures and how to reproduce them in `exec.md`. Compare the implementation with the same fixtures, dimensions, theme and text scale, then record matches, differences or gaps in `PROGRESS.md`. The interactive mockup remains authoritative for behaviour. Keep implementation evidence separate from design references.
+
 ## Grade confirmation
 
 After Phase 5, re-check the grade against the evidenced files, layers, slices and protected mechanisms. C3-C4: read `references/complex-plans.md` and apply it.
 
 ## Phase 9 — Artifact and approval
 
+If this is a separate planning session with an active Foreman, approval leads to a handoff. Follow `docs/agents/foreman.md` for the queue procedure or give the owner the approved plan path or in-chat scope and checks to pass to the Foreman. The Foreman coordinates implementation.
+
 1. Copy `templates/plan-template.html` to `docs/plans/<slug>/plan.html` and fill it. It's the owner's page, in plain language, with few words: Overview (a progress bar and one card per slice saying what it does and what you get), How it works, Why, plus Check when the owner has something to check. Delete the blocks that don't apply. Don't add stories, recipes, stat rows or tabs that only point elsewhere.
-2. **How it works** (every C2+ plan): the owner's picture of the feature. Each step from trigger to result, who does it (the app or you), the decisions and outcomes, a made-up example of each outcome, and what waits on later work. Mark it Planned. Plain language, synthetic data only. Draw it from `exec.md`; add no step the recipe lacks.
-3. Design (UI work): no tab. The Overview links `mockup.html`, the owner's design decisions go in Why, and the current-surface table goes in the UI slice of `exec.md`.
+2. **How it works** (every C2+ plan): show the feature from trigger to result, with decisions, synthetic examples, and what waits on later work. Label a step `You` only when the feature needs the person's action or decision. Say what they do, when, and whether the feature waits for them. Put build approvals and owner-only verification in the approval flow and Check tab. Mark it Planned. Draw it from `exec.md` and include only steps it calls for.
+3. Design (UI work): link `mockup.html` and include the reference screenshot gallery in Overview (`plan.html#pictures`). Put the owner's design decisions in Why and the current-surface table in the UI slice of `exec.md`. Open the gallery, verify the images and full-size links, and include its link in the handoff. If capture fails, name the missing views and cause. Keep generated PNGs out of Git.
 4. **Check**: a short count of `auto`, `in_use` and `you` checks, the `you` items themselves, and evidence and gaps. Never label pending or skipped checks as passed.
 5. `PROGRESS.md`: the title plus the format `SNN status | files N | focused result | suite result | types/lint result | gap …`.
 6. One authority per concern: `plan.html` the owner's summary, how it works, why, and what to check; `exec.md` requirements and execution (and Smart Review for C4); `PROGRESS.md` the build log; `OUTCOME.md` C4 results. Cite, don't duplicate. Keep `grill-summary.md`/`level-up.md` until approval, then delete them once `plan.html` + `exec.md` hold every decision. After each slice, update only that card's `state` and `NOW` in `plan.html`.

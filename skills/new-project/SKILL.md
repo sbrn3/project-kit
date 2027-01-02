@@ -1,14 +1,16 @@
 ---
 name: new-project
-description: Stand up a brand-new project directory with the split role rulebook, 5 worker definitions, 9 active workflow skills, and optional GitHub Build queue setup. Use when the user says "/new-project", "set up a new project", "scaffold a project", "start a new repo", or "add the standard skills and docs to this directory". For documenting an EXISTING codebase, use the built-in /init instead.
-version: 3.1.0
+description: Stand up a brand-new project directory with the split role rulebook, 6 worker definitions, 9 active workflow skills, and optional GitHub Build queue setup. Use when the user says "/new-project", "set up a new project", "scaffold a project", "start a new repo", or "add the standard skills and docs to this directory". For documenting an EXISTING codebase, use the built-in /init instead.
+version: 3.2.0
 ---
 
 # new-project
 
-Scaffold a fresh project with Little Project Club. The kit root (`<kit>` below) is two levels up from the directory containing this skill, usually the `project-kit` folder. Set up the directory, git, the split rulebook, 5 workers, 9 active workflow skills and an optional GitHub Build queue. To document an existing codebase, use the built-in `/init` instead.
+Scaffold a fresh project with Little Project Club. The kit root (`<kit>` below) is two levels up from the directory containing this skill, usually the `project-kit` folder. Set up the directory, git, the split rulebook, 6 workers, 9 active workflow skills and an optional GitHub Build queue. To document an existing codebase, use the built-in `/init` instead.
 
 ## 1. Confirm the essentials (one round of questions)
+
+Ask only for information the owner hasn't already provided. The stack can stay undecided.
 
 - **Project name and target directory** (absolute). Default: kebab-case of the name under the current working directory.
 - **Stack**, or "undecided".
@@ -32,8 +34,6 @@ Scaffold a fresh project with Little Project Club. The kit root (`<kit>` below) 
    Pin it (and lock to collaborators if desired) and record the issue number and owner GitHub login for Steps 3–4.
 4. Optionally create the 6 starter `group:*` labels for the `librarian` (`gh label create --force`): `group:small-bugs` (`d93f0b`), `group:deep-bug` (`b60205`), `group:ui-polish` (`fbca04`), `group:product` (`0e8a16`), `group:big-feature` (`1d76db`), and `group:housekeeping` (`6e7781`) — customize as the project grows.
 
-If the owner said no to GitHub (or deferred it), replace `issue #{{QUEUE_ISSUE}}` references in the copied files with a note that work is tracked locally in `docs/plans/README.md` until a GitHub repo exists.
-
 ## 3. Copy the template
 
 Copy everything under `<kit>/project-template/` into `<dir>` (including the dot-folders `.agents/`, `.claude/agents/`, and `.gitignore`), without overwriting files a scaffolding CLI already made; merge `.gitignore` instead.
@@ -42,32 +42,40 @@ This gives the project:
 - `AGENTS.md`, `CLAUDE.md`, `docs/agents/foreman.md`
 - `STATUS.md` ("Needs the owner" only), `JOURNAL.md`, `README.md`, `docs/CONTEXT.md`, `docs/plans/README.md`
 - `.agents/skills/README.md`
-- `.claude/agents/`: `slice-builder.md`, `slice-builder-hard.md`, `proofreader.md`, `librarian.md`, `scout.md`
+- `.claude/agents/`: `slice-builder.md`, `slice-builder-hard.md`, `inspector.md`, `proofreader.md`, `librarian.md`, `scout.md`
 
+- **Local projects:** if the owner deferred or declined GitHub, keep **Local builds** in the Foreman guide and omit **GitHub Build queue** and **GitHub release housekeeping**. Work is tracked in the plan ledger. Remove unconfigured queue placeholders from the adapted skills and skip their GitHub-only steps.
 - **Device guide:** for a web app used on desktop and phone, or if Step 1 identified test targets or protected hardware, copy `project-template/docs/agents/device.md` and fill in the project's targets, launch/reset steps, and privacy rules. Remove sections that do not apply. For projects without an applicable target, omit the guide and remove its references from `AGENTS.md` and `docs/agents/foreman.md`.
 - Fill every `{{…}}` placeholder: project name, today's date, stack, gate command, privacy rule, protected targets/mechanisms, queue issue number, and owner GitHub login. Leave a placeholder only where the fact is genuinely unknown, and call it out in the report.
+- Keep the filled `AGENTS.md` at 60 lines or fewer. Put setup and run commands in `README.md`, name the verification gate in `AGENTS.md` (or say there is no gate yet), and link to longer device or Foreman procedures. If a scaffolder already made an `AGENTS.md`, merge the applicable workflow rules without discarding its project-specific instructions.
 - Add stack-specific ignores (dependencies, build output) to `.gitignore`.
 
-## 4. Copy the active skills that fit the stack
+## 4. Copy only the 9 active skills that fit the stack
 
-Copy from `<kit>/skills/` into `<dir>/.agents/skills/` from the 9 active skills:
+Copy from `<kit>/skills/` into `<dir>/.agents/skills/` **only** from the 9 active skills:
 `catch-me-up`, `grill`, `plan`, `code-review`, `wrap-up`, `dev`, `level-up-ui`, `visual-surgery`, `improve-codebase-architecture`.
 
-Never copy `new-project` (global only).
+Never copy `new-project`, which is global only.
 
 Skip what cannot apply:
 - No UI: skip `level-up-ui` and `visual-surgery`.
-- No runnable app or dev server: skip `dev`.
+- No runnable app or dev server: skip `dev`. If the need for UI or dev tooling is undecided, keep the relevant skills unadapted.
 
 Adapt the copied files so each invocation needs no translation:
-- **Stack known:** replace `{{STACK}}`, `{{GATE}}`, `{{HOTSPOTS}}`, `{{PROTECTED_MECHANISMS}}`, `{{QUEUE_ISSUE}}`, `{{DESIGN_TOKENS}}`, `{{HARD_RULES}}`, and `{{PROTECTED_TARGET}}` across the copied skills (including `references/` and `templates/`) and all 5 workers in `.claude/agents/`. Delete guidance that cannot apply.
-- **Stack undecided:** mark `.agents/skills/README.md` "Unadapted" and adapt each skill the first time it is used.
+- **Stack known:** replace `{{STACK}}`, `{{GATE}}`, `{{HOTSPOTS}}`, `{{PROTECTED_MECHANISMS}}`, `{{QUEUE_ISSUE}}`, `{{DESIGN_TOKENS}}`, `{{HARD_RULES}}`, and `{{PROTECTED_TARGET}}` across the copied skills (including `references/` and `templates/`) and all 6 workers in `.claude/agents/`. Delete guidance that cannot apply. If live checks need browser or device tools, add them to the `tools` line in `inspector.md`.
+- **Stack undecided:** mark a skill's row `no` if it still needs adaptation and adapt the skill the first time it is used.
 
 Update `.agents/skills/README.md`'s **Active skills** table: remove any skipped skills and mark each kept row's `Adapted?` column.
 
 ## 5. Report
 
-Report the directory, what was created, whether a GitHub repo and Build queue issue were created (and their URL/number), any placeholders left and why, which skills and workers are adapted, and the next step (usually `/grill` or `/plan`). Offer a first commit ("Scaffold project: docs + workflow skills" plus the harness attribution footer) and make it only if the user says yes.
+Before reporting, check that local links resolve (including skill links copied in Step 4), that the Foreman guide matches the setup, and that required instructions fit within `AGENTS.md`'s line budget.
+
+Report the directory, what was created, whether a GitHub repo and Build queue issue were created (and their URL/number), any placeholders left and why, which skills and workers are adapted, and the next step (usually `/grill` or `/plan`).
+
+Tell the owner to **start sessions inside the repository folder**. Claude Code loads the workers in `.claude/agents/` from there. If they keep several worktrees in one parent folder, they should start in a worktree, because starting in the parent leaves the workers unloaded and their jobs can fall back to the session's model.
+
+Offer a first commit ("Scaffold project: docs + workflow skills" plus the harness attribution footer) and make it only if the user says yes.
 
 ## Maintaining the kit
 

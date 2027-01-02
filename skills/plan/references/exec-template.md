@@ -8,8 +8,9 @@ Numbered stories (Phase 3), then Testing decisions. Slices cite story numbers.
 
 ## Protocol
 
-Use one fresh session per slice. Read only `AGENTS.md`, this protocol, the slice,
-`git status --short`, `git log --oneline -5`, and named files. Do not read
+Use one fresh session per slice. Read `AGENTS.md`, this protocol, the slice,
+the assigned role instructions, the report format from `docs/agents/foreman.md`,
+and named files. Check `git status --short` and `git log --oneline -5` if Git is in use. Do not read
 `plan.html` (except its Check tab when the slice runs it), other slices, or project
 status/history unless the slice names that dependency. Append one bounded `PROGRESS.md`
 entry, return at most 150 tokens, and stop.
@@ -85,6 +86,7 @@ count to fit the budget; do not split out schema/adapters/UI as separate slices.
 - `{{focused test command}}`
 - `{{GATE}}` (the gate)
 - For each screen/flow to check: how to reach it (a fixture or exact steps) and the mockup it must match. Prove the first one can be reached before building past the first slice.
+- UI only — open [the design](mockup.html) and [reference pictures](plan.html#pictures) for {{scene IDs}}. Recreate missing pictures with {{capture command and required installed tools}}. Match the scene's fixture, viewport, theme and text scale. Record differences or gaps in `PROGRESS.md`.
 
 ### Done when
 

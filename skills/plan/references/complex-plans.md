@@ -60,35 +60,20 @@ such as "add schema," "write adapters" or "wire UI."
 
 ## Workers `[C3-C4]`
 
-Slices run in order by default. The Planner plans; the Foreman (strongest model) hands
-each slice to a worker and verifies — it does not build delegated slices.
-Each worker is a fresh context per slice: a subagent if the tool has one (Claude Code
-subagents, defined in `.claude/agents/`; Codex subagents; Antigravity `invoke_subagent`),
-otherwise a new session given only `AGENTS.md`, the exec protocol and the slice. The
-`Worker:` names below are roles; in Claude Code they match `.claude/agents/`:
+Assign each slice a `Worker:` role. In Claude Code the Builder profiles match `.claude/agents/`.
+The Foreman hands out slices in order by default and follows `docs/agents/foreman.md` for
+worker briefs, reports, and independent verification.
 
 | Slice | `Worker:` | Model |
 | --- | --- | --- |
 | 🟢 follows an existing pattern | `slice-builder` | Sonnet |
 | 🟡 high-effort | `slice-builder-hard` | Opus |
-| needs the owner, a live check, or the Foreman's context (e.g. final audit) | `inline` | Foreman |
+| live check of a built slice | `inspector` | Sonnet |
+| needs the owner or the Foreman's context (e.g. final audit) | `inline` | Foreman |
 
 Bounded read-only lookups during planning or review may go to `scout` (Haiku).
 Serial delegation needs no worktree: the worker edits the stage branch checkout.
 The gain is cost, not speed; do not claim savings without telemetry.
-
-**Per slice, the Foreman:**
-
-1. Spawns the worker with only the slice ID, `exec.md` path and `PROGRESS.md` path.
-2. Treats the report as a claim: checks `git diff --name-only` against the slice's
-   files and rejects edits outside them.
-3. Runs the gate itself (the `AGENTS.md` gate). A slice is `done` only on
-   the Foreman's green run.
-4. For ordinary slices, runs `$code-review` from the slice's starting commit. For a
-   risky/`🟡` slice (or one touching a protected mechanism), runs a fresh read-only
-   `proofreader` instead (`docs/agents/foreman.md`) and fixes HIGH and MEDIUM
-   findings before the Inspector starts. Then updates only that slice card's `state` and
-   `NOW` in `plan.html`.
 
 **Parallel waves are opt-in.** Add an `Execution waves` table only when two ready
 slices share no files (check the real files, including shared styles and the
@@ -113,15 +98,14 @@ red-green loop rather than writing all its code in one pass:
    fakes and patterns — never a whole-file test written blind after the fact.
 2. Write the minimal code to pass it.
 3. Repeat per seam until the slice's acceptance-story IDs are all satisfied.
-4. Don't refactor mid-loop. Once the slice is green, run `$code-review` from the
-   commit at the start of the slice for ordinary slices, or a fresh read-only
-   `proofreader` for risky/`🟡` slices (`docs/agents/foreman.md`). Confirmed
-   Standards-axis fixes may be applied; Spec-axis findings return as judgement calls.
+4. Don't refactor mid-loop. Follow the Foreman guide's verification procedure once the
+   builder's checks pass. Confirmed Standards-axis fixes may be applied. Bring Spec-axis
+   findings back for a decision.
 
 Use one fresh session (or one delegated worker) per slice. Keep full searches, diffs, and
 test output in the worker/slice context. Append one bounded result to `PROGRESS.md`, and in
 `plan.html` change only that card's `state` and `NOW`. Mark the slice `done` once its
-acceptance-story IDs pass, then move to the next frontier slice.
+acceptance stories pass and the Foreman verifies the gate, then move to the next frontier slice.
 
 Run `auto` checks in the gate per slice. The Phase 6 builder checklist is the whole-feature
 rollup, run once after the slices. Owner-only `you` items live in `checks.json` and appear

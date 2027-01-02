@@ -830,6 +830,22 @@ details p{padding:0 1rem 1.25rem 0}
 .expanded .bar{column-gap:clamp(1.5rem,4vw,4rem)}
 #processViews,#introViews{display:flex;margin-top:1.3rem}
 #processViews+.inside,#introViews+#overview{padding-top:1.35rem}
+#processViews .modes{flex-wrap:wrap}
+#crew-chart{display:block;padding-top:1.35rem}
+#crew-chart ol{list-style:none;margin:0;padding:0;display:grid;gap:1.5rem}
+#crew-chart .handoff-card{padding:1rem 1.2rem;background:var(--card);border:1px solid var(--line);border-radius:.75rem;min-width:0}
+#crew-chart h2,#crew-chart h3{margin:0}
+#crew-chart .handoff-line{position:relative}
+#crew-chart .handoff-line:not(:last-child)::after{content:'↓';position:absolute;top:100%;left:50%;transform:translateX(-50%);color:var(--blue);font-weight:700}
+#crew-chart .crew-loop{background:var(--tint)}
+#crew-chart .crew-loop ol{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:.85rem}
+#crew-chart .crew-loop li{position:relative}
+#crew-chart .crew-loop li:not(:last-child)::after{content:'→';position:absolute;top:1rem;left:calc(100% + .3rem);color:var(--blue);font-weight:700}
+#crew-chart .inline-link{margin-top:.65rem}
+@media(max-width:47rem){
+  #crew-chart .crew-loop ol{grid-template-columns:1fr}
+  #crew-chart .crew-loop li:not(:last-child)::after{content:'↓';top:100%;left:50%;transform:translateX(-50%)}
+}
 #overview .principles button,#reportLink{min-height:2.3rem}
 #overview{display:grid;grid-template-columns:1fr 1.15fr;align-items:start;gap:clamp(2.25rem,5vw,4.75rem)}
 #overview>*{min-width:0}
@@ -1074,6 +1090,7 @@ details p{padding:0 1rem 1.25rem 0}
     <div class="modes" role="group" aria-label="Workflow view">
       <button data-view="workflow">Picnic example</button>
       <button data-view="steps">All steps</button>
+      <button data-view="crew-chart">Crew handoffs</button>
     </div>
   </div>
   <section id="workflow" class="inside" aria-label="Inside the picnic project" hidden>
@@ -1093,6 +1110,30 @@ details p{padding:0 1rem 1.25rem 0}
       </div>
     </div>
     <article class="explain" id="workText"></article>
+  </section>
+  <section id="crew-chart" class="inside" aria-label="Crew handoffs for the picnic example" hidden>
+    <ol>
+      <li class="handoff-card handoff-line">
+        <h2>You → Planner</h2>
+        <p>“I want a picnic checklist.” The Planner asks what should happen after a refresh. You choose a fresh list each time and approve the plan.</p>
+        <button class="inline-link" data-to="workflow" data-num="1">See the approval <i data-icon="right"></i></button>
+      </li>
+      <li class="handoff-card handoff-line crew-loop">
+        <h2>The crew works through the build</h2>
+        <ol aria-label="Messages between crew members">
+          <li class="handoff-card"><h3>Foreman → Builder</h3><p>“Make each tick update the count.”</p></li>
+          <li class="handoff-card"><h3>Builder → Foreman</h3><p>“The tests pass. I haven’t tried tapping the label.”</p></li>
+          <li class="handoff-card"><h3>Foreman ↔ Inspector</h3><p>“Try tapping the label.” “The rug gets a tick, but the count stays at zero.”</p></li>
+          <li class="handoff-card"><h3>Foreman → Builder</h3><p>“Fix the tap.” The Inspector rechecks the fix and reports back.</p></li>
+        </ol>
+        <button class="inline-link" data-to="handoffs" data-num="3">Read the Inspector’s report <i data-icon="right"></i></button>
+      </li>
+      <li class="handoff-card">
+        <h2>Foreman → You</h2>
+        <p>The Foreman asks if release permission is missing, the plan needs to change, or a check needs your judgement. After release, the Foreman relays the Librarian’s note about what shipped.</p>
+        <button class="inline-link" data-to="workflow" data-num="6">See the release check <i data-icon="right"></i></button>
+      </li>
+    </ol>
   </section>
   <section class="inside lookup" id="cases" hidden aria-label="How exceptions are handled">
     <div id="caseMenu" class="choices" role="group" aria-label="Choose an edge case"></div>
@@ -1633,13 +1674,14 @@ const pages = {
   handoffs:['Notes ','& handovers','Follow the picnic job from the approved plan to the release note. See what each helper passes on and what the next person checks.'],
   reasons:['Why these ','choices?','Each decision solves a problem and has a cost. Explore when the extra work is worth it and when to keep things simple.'],
   workflow:['Behind the ','scenes','Pick a step to see who acts, what they record and how they make decisions.'],
+  'crew-chart':['Who talks to ','whom?','Follow the picnic request from your first conversation through the crew’s build, checks and repair.'],
   cases:['What if it ','goes wrong?','Pick a snag to see what the crew can fix and when they need your call.'],
   github:['The build ','queue','One pinned GitHub issue holds the work order. Separate issues track ideas and bugs.'],
   skills:['When to use ','skills','A skill gives instructions. A crew member carries them out. Choose a shortcut to see when it helps.'],
   crew:['Meet your ','AI crew','Pick a teammate to see what they do and how they work with you.'],
-  story:['How they work ','together','The picnic checklist passes its first tests. Can the Inspector find the bug before it ships?'],
+  story:['How they work ','together','Approve the plan, then let the crew build, test and fix it. The Foreman comes back to you for decisions, permissions or checks that need your judgement.'],
   start:['Meet your ','AI crew',$('.intro p').textContent],
-  steps:['The full ','workflow','Choose a stage to follow each decision, including the checks that send work back for another pass.'],
+  steps:['The full ','workflow','Talk to the Planner to agree on what to build. Talk to the Foreman for updates or when the build needs your input. The other helpers report through those two chats.'],
   notes:['Passing ','notes','See what the crew shares when a piece of work changes hands.'],
   why:['Why a ','crew?','What happens when one AI tries to do everything?'],
   rules:['Working ','rules','See who has permission to act, what evidence they need and when the crew must stop.']
@@ -1770,7 +1812,7 @@ const stepDestinations=[
   [['github',4],['github',5],['rules',7],['handoffs',5],['github',0]]
 ];
 const routes=[
-  ['From idea to release','The crew works on one piece at a time. You decide when the plan is ready.',[
+  ['From idea to release','You approve the plan. The Foreman then runs the build, including failed checks and repairs. The crew can ship once the checks pass and any required permission is in place.',[
     ['owner','You have an idea','Tell the Planner what you want to make.'],
     ['planner','The Planner writes a plan','You approve it or send it back for another draft.'],
     ['foreman','The Foreman hands out a piece','The Builder gets a short brief.'],
@@ -1787,7 +1829,7 @@ const routes=[
     ['owner','Do you approve?','Send it back for changes or give the go-ahead.'],
     ['foreman','Verify the handover','Check the approved revision, branch and open decisions. Put the plan in the owner’s order only when they agree.']
   ]],
-  ['Build and check','Each piece gets its own checks. Risky changes get a second reader.',[
+  ['Build and check','The crew handles this loop. The Foreman goes back to you only if the approved scope needs to change or a check needs your judgement.',[
     ['foreman','The Foreman sends a brief','One piece goes to a fresh Builder.'],
     ['builder','The Builder builds it','If the tests fail, fix the piece and run them again.'],
     ['proofreader','Is the piece risky?','Ordinary work gets /code-review. For risky work, the Proofreader reviews it independently. Resolve high and medium findings before inspection.'],
@@ -1882,7 +1924,7 @@ function go(id){
   $('h1').innerHTML=lead+'<span>'+end+underline+'</span>';
   $('.intro p').textContent=desc;
   all('section').forEach(s=>s.hidden=s.id!==id);
-  const active=id==='steps'?'workflow':id==='setup'?'overview':id;
+  const active=id==='steps'||id==='crew-chart'?'workflow':id==='setup'?'overview':id;
   all('nav button[data-page]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.page===active));
   $('#introViews').hidden=active!=='overview';
   $('#processViews').hidden=active!=='workflow';
@@ -1918,9 +1960,10 @@ const shots=[
   ['inspector','builder',1,'Ready for a test run!', 'The Builder hands the page to the Inspector for a fresh pair of eyes.'],
   ['inspector','builder',0,'Hang on. Why does it still say zero?', 'The tests checked the maths. The Inspector taps the box and finds a bug.'],
   ['inspector','builder',1,'Fixed it. Give it another go!', 'The Builder fixes the counter. The Inspector tests it again.'],
-  ['inspector','foreman',0,'One, two, three. All working!', 'Every tick counts. The Foreman checks the result and releases the page.'],
-  ['librarian','owner',0,'All packed. Enjoy the picnic!', 'The Librarian updates the notes and tells you what changed.']
+  ['inspector','foreman',0,'One, two, three. All working!', 'The Foreman verifies the result and releases the page with your permission.'],
+  ['librarian','owner',0,'All packed. Enjoy the picnic!', 'The Librarian updates the records. The Foreman relays what shipped and anything that needs you.']
 ];
+const ownerInvolvement=['Your idea','Your approval','Crew handles it','Crew handles it','Crew handles it','Crew handles it','Permission check','Update for you'];
 const film=$('#film'), take=$('#take'), scrub=$('#scrub'), toggle=$('#toggleFilm');
 const beat=4, lengthSeconds=beat*shots.length;
 const lessMotion=matchMedia('(prefers-reduced-motion: reduce)');
@@ -1946,7 +1989,9 @@ function scene(index){
       <path d="m5 5 35 29L75 5Z" fill="var(--white)"/>
     </svg>
     <svg viewBox="0 0 900 400" class="flourish" preserveAspectRatio="none"></svg>`;
-  $('#subtitle').textContent=narration;
+  const involvement=document.createElement('strong');
+  involvement.textContent=ownerInvolvement[index];
+  $('#subtitle').replaceChildren(involvement,' · '+narration);
   $('#shotCount').textContent=(index+1)+' / '+shots.length;
   all('#chapters button').forEach((button,i)=>i===index?button.setAttribute('aria-current','step'):button.removeAttribute('aria-current'));
   $('#inspectShot').innerHTML=sceneLinks[index]+' '+icon('right');
@@ -2153,7 +2198,7 @@ const workflow = [
     name:'Catch the fault',person:'inspector',title:'One tick, still zero',
     intro:'The Inspector opens the test build on a phone-sized screen and taps “Picnic rug”. A tick appears. The count stays at zero. The unit test knew how to count, but it never tapped the page.',
     evidence:['Inspector report · S01','BUILD: 7ad3c62\nRESULT: 1 PASS · 1 FAIL · 0 CANNOT-REPRODUCE\nFAILED OR COULDN’T CHECK: P02 · expected 1/3, saw 0/3\nANYTHING ODD: none\nDETAILS: reports/S01-inspector.md · 1 screenshot',true],
-    rule:'The Inspector uses made-up data on a safe target and never edits the code. The Foreman looks at the screenshot, records the failure in <strong>PROGRESS.md</strong> and sends the exact steps to the Builder.',
+    rule:'The Inspector uses made-up data on a safe target and reports to the Foreman. The Foreman checks the screenshot, records the failure in <strong>PROGRESS.md</strong> and sends the exact steps to the Builder. The crew handles the fix and recheck.',
     links:[['What if testing is blocked?','cases',3],['Where is this recorded?','github',3]]
   },
   {
@@ -2167,7 +2212,7 @@ const workflow = [
     name:'Verify and release',person:'foreman',title:'Merge the version that passed',
     intro:'The Foreman reviews the final evidence against the approved plan. The pull request shows the code changes and the project’s automated checks on GitHub. They must apply to the same revision.',
     evidence:['Pull request #24 · picnic → main','Head           b62ec91\nTest suite     Passed · 13 tests\nInspector      Passed · P01–P05\nOwner checks   None required in this example\nPermission     Owner authorised merge and tag'],
-    rule:'Standing authority starts off. The Foreman needs permission for each Git action unless a recorded grant covers it. With authority and matching checks, the Foreman can merge and tag the resulting release commit.',
+    rule:'The Foreman asks you if permission is missing, the approved scope needs to change or a check needs your judgement. Standing authority starts off. In this example, you authorised the merge and tag, and the crew can complete every check.',
     links:[['Inspect the release','github',4],['What if the code changes?','cases',6]]
   },
   {
@@ -2510,7 +2555,7 @@ function workflowPanel(i){
     ['Follow the recheck','handoffs',4],['Release authority','rules',6],['Read the owner’s note','handoffs',5]
   ];
   $('#workText').innerHTML=byline(item.person,'Step '+(i+1)+' of 8 · '+roleName(item.person),item.title)+
-    '<p>'+item.intro+'</p>'+record(item.evidence)+'<p>'+item.rule+'</p>'+actions([item.links[0],related[i],item.links[1]]);
+    '<p><strong>'+ownerInvolvement[i]+'</strong> · '+item.intro+'</p>'+record(item.evidence)+'<p>'+item.rule+'</p>'+actions([item.links[0],related[i],item.links[1]]);
   if(page==='workflow'){
     $('#frameMount').append(stage);
     showStill(i);
@@ -2626,7 +2671,7 @@ function setAddress(id,replace=false){
 function visit(id,d=detail){
   if(page==='story'&&id!=='story')history.replaceState({time:playhead},'');
   if(id==='start'||id==='story')d=false;
-  if(Object.hasOwn(position,id)||id==='overview'||id==='steps')d=true;
+  if(Object.hasOwn(position,id)||id==='overview'||id==='steps'||id==='crew-chart')d=true;
   const focusTitle=(page==='start'&&id!=='story')||id==='start';
   if(d!==detail)depth(d,id);else go(id);
   setAddress(id);
@@ -2658,6 +2703,7 @@ function restorePage(){
     return;
   }
   if(h==='start-here'){depth(false,'start');return}
+  if(h==='detail-crew-chart'){depth(true,'crew-chart');return}
   const crewID=C.findIndex(([key])=>h==='detail-crew-'+key||h==='view-crew-'+key);
   if(crewID!==-1){selected=crewID;depth(h.startsWith('detail-'),'crew');return}
   const id=h.replace(/^(detail|view)-/,'');
@@ -2688,7 +2734,7 @@ all('#depth button').forEach((b,i)=>b.onclick=()=>{
     if(page==='why')position.reasons=Math.max(0,all('#why details').findIndex(el=>el.open));
     visit(detailed[page]||'overview',true);
   }else{
-    const simple={overview:'start',setup:'start',crew:'crew',workflow:'story',steps:'story',handoffs:'notes',reasons:'why'};
+    const simple={overview:'start',setup:'start',crew:'crew',workflow:'story',steps:'story','crew-chart':'story',handoffs:'notes',reasons:'why'};
     const dest=simple[page]||'start';
     if(page==='steps')position.workflow=[0,1,3,6][phase];
     if(dest==='story')storyRole=null;
