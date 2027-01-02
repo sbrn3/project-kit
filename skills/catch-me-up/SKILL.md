@@ -17,15 +17,17 @@ or `.py`), run it and treat its output as true — do not re-run commands it alr
 
 Otherwise, gather facts directly:
 - Read `STATUS.md`, `docs/plans/README.md`, and the newest 2–3 entries of `JOURNAL.md`.
-- Run `git fetch origin`, `git status --short`, `git log --oneline -10`,
-  `git log --oneline HEAD..origin/main`, `git log --oneline origin/main..HEAD`.
-- Run `git worktree list`, then `git -C <path> status --short` for each worktree.
-- If the repo uses GitHub: `gh issue list --state open --limit 30`, and read the Build queue
-  issue if the project has one (see `AGENTS.md` → Orchestration).
+- If the project uses Git, run `git status --short` and `git worktree list`, then
+  `git -C <path> status --short` for other worktrees. Read `git log --oneline -10` if `HEAD` exists.
+- If `origin` is configured, fetch it. If both refs exist, run `git log --oneline HEAD..origin/main`
+  and `git log --oneline origin/main..HEAD`.
+- If the project uses GitHub, run `gh issue list --state open --limit 30` and read the Build
+  queue issue if one is configured in `docs/agents/foreman.md`. Without a queue, take the
+  current plan from the ledger.
 - If your tool can list other active sessions, note related ones without messaging or
   waiting on them.
 
-Read `git show origin/main:AGENTS.md` if your branch copy may be stale.
+Read `AGENTS.md` from `origin/main` if that copy exists and your branch copy may be stale.
 
 ## 2. Brief (hard cap ~180 words)
 

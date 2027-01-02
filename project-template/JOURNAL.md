@@ -1,4 +1,3 @@
 # Journal
 
-## {{DATE}}
-- Scaffolded the project with /new-project: docs, git, and the workflow skills ({{adapted to <stack> | unadapted, stack undecided}}).
+Record lasting decisions and why they were made under dated headings, newest first. Link to supporting plans when available.

@@ -76,6 +76,11 @@ code { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size: 
 .mockup-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; box-shadow: var(--shadow); }
 .mockup-card.chosen { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary), var(--shadow-lg); }
 .mockup-card h3 { margin-top: 0; }
+#pictures { overflow-wrap: anywhere; }
+#pictures summary { cursor: pointer; font-weight: 600; color: var(--primary); }
+#pictures figure { margin: 0; min-width: 0; }
+#pictures img { display: block; width: 100%; height: 14rem; object-fit: contain; object-position: top; margin-bottom: .6rem; }
+#pictures img[hidden] { display: none; }
 .requirements { font-size: .92rem; line-height: 2; padding-left: 1.3rem; }
 .evidence-table { width: 100%; border-collapse: collapse; margin: .8rem 0 1.2rem; font-size: .84rem; }
 .evidence-table th, .evidence-table td { border: 1px solid var(--border); padding: .55rem .65rem; text-align: left; vertical-align: top; }
@@ -217,7 +222,36 @@ code { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size: 
   </ul>
   <div id="stage-map"></div>
   <noscript><p>The summary needs JavaScript.</p></noscript>
-  <p><a href="#" onclick="show('how'); return false">How it works</a>: a flow chart of each step. <!-- UI only --><a href="mockup.html">The design</a>, clickable. <a href="exec.md">exec.md</a> has the build steps and requirements. <a href="PROGRESS.md">PROGRESS.md</a> has the build log.</p>
+  <p><a href="#" onclick="show('how'); return false">How it works</a> shows each step. <a href="exec.md">exec.md</a> has the build steps and requirements. <a href="PROGRESS.md">PROGRESS.md</a> has the build log.</p>
+  <!-- UI only. Fill the gallery from exec.md's scene table. Repeat figures for all reference scenes.
+       Replace paths and captions, verify the capture location is ignored, and delete for non-UI plans. -->
+  <p><a href="mockup.html">Try the design</a> or <a href="#pictures" onclick="document.getElementById('pictures').open = true">view reference pictures</a>.</p>
+  <details id="pictures">
+    <summary>Reference pictures</summary>
+    <p class="note" hidden>Some pictures are missing on this computer. Run <code>{{capture command}}</code> from the project root and reload.</p>
+    <div class="mockup-grid">
+      <figure class="mockup-card">
+        <a href=".local/approved/{{scene-id}}.png"><img src=".local/approved/{{scene-id}}.png" alt="{{visible state}}" loading="lazy"></a>
+        <figcaption>{{scene ID}} · {{title}} · {{slice}} · {{width}} × {{height}} · {{text scale}}</figcaption>
+      </figure>
+    </div>
+  </details>
+  <script>
+  (() => {
+    const gallery = document.getElementById('pictures');
+    gallery.open = location.hash === '#pictures';
+    for (const image of gallery.querySelectorAll('img')) {
+      const missing = () => {
+        gallery.querySelector('.note').hidden = false;
+        image.parentElement.removeAttribute('href');
+        image.hidden = true;
+      };
+      image.addEventListener('error', missing);
+      if (image.complete && !image.naturalWidth) missing();
+    }
+  })();
+  </script>
+  <!-- End UI only. -->
 </div>
 
 <!-- One block per card, matched by its number. Plain language, a few sentences. -->
@@ -237,7 +271,7 @@ code { font-family: ui-monospace, "Cascadia Code", Menlo, monospace; font-size: 
 <div class="who-legend">
   <span><i class="dot" style="background:var(--code)"></i>Code: fixed rules, same result every time</span>
   <span><i class="dot" style="background:var(--ai)"></i>AI: a judgement call</span>
-  <span><i class="dot" style="background:var(--you)"></i>You: the final say</span>
+  <span><i class="dot" style="background:var(--you)"></i>You: an action or decision the feature needs from you</span>
 </div>
 
 <div class="flow">
