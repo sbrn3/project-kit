@@ -1,7 +1,7 @@
 ---
 name: plan
 description: Grade and design a change before writing any code. Produces proportionate artifacts, from a brief in-chat scope up to an owner-facing HTML plan backed by exact file recipes, vertical slices with a worker each, Smart Review and verification.
-version: 6.1.0
+version: 6.3.0
 disable-model-invocation: true
 ---
 
@@ -9,14 +9,16 @@ Generic workflow template adapted per project in `.agents/skills/plan/`: replace
 
 Plan only. Do not edit product code, install dependencies, commit, push, deploy, or apply a migration. Planning artifacts under `docs/plans/<slug>/` are allowed; read-only probes are fine.
 
+**Bug drafts.** An `architect` worker follows this skill too, under `docs/agents/foreman.md` → Planning the bugs a build finds: it writes questions instead of asking, and stops before approval.
+
 ## Complexity grade `[always]`
 
 File counts guide; risk overrides size. Record the grade and its triggers; re-grade if evidence crosses a boundary.
 
 | Grade | Signals | Output |
 | --- | --- | --- |
-| C0 Patch | 1-2 files; obvious behaviour | In chat: intent, change, focused test, gate. Stop. |
-| C1 Scoped | 3-4 files; one layer; one session | In chat: scope, files, risks, verification. Stop. |
+| C0 Patch | 1-2 files; obvious behaviour | In chat: intent, change, focused test, gate. Get approval, then hand over. |
+| C1 Scoped | 3-4 files; one layer; one session | In chat: scope, files, risks, verification. Get approval, then hand over. |
 | C2 Structured | 5-9 files; two layers; a UI direction decision; or 2-3 slices | `plan.html` (with How it works) + `exec.md` + `PROGRESS.md`; Phases 1-6 and 9. |
 | C3 Sliced | 10-24 files; 3+ layers; or 3-6 slices | C2 plus slices with a worker each. Read `references/complex-plans.md`. |
 | C4 Programme | 25+ files; 7+ slices; high uncertainty; or a protected mechanism | C3 plus Smart Review, final audit, `OUTCOME.md`. Read `references/complex-plans.md`. |
@@ -25,6 +27,8 @@ Protected (C4 minimum): {{PROTECTED_MECHANISMS — e.g. schema migrations, auth/
 
 Shared hotspots (count toward the slice budget): {{HOTSPOTS — list the repo's busiest files, or "none yet"}}.
 
+C0–C1 work goes to the Foreman as a small fix: `docs/agents/foreman.md` → Handing over a small fix. If the project has no Build queue, stop after approval.
+
 ## Before Phase 1
 
 Read `AGENTS.md`. If the project uses Git, check `git status`, fetch `origin` if configured, and compare to `origin/main` if both refs exist (`git log --oneline HEAD..origin/main`). For C2+ read `STATUS.md`, relevant `JOURNAL.md` entries, `docs/plans/README.md`, `docs/CONTEXT.md`, and any linked spec. Read related GitHub issues if GitHub is configured. Reuse the plan's notes and mockups under `docs/plans/<slug>/`, including decisions already confirmed.
@@ -32,6 +36,8 @@ Read `AGENTS.md`. If the project uses Git, check `git status`, fetch `origin` if
 ## Phase 1 — Intent
 
 Settle repo facts by inspection. Ask (one question at a time, or a structured question tool) only about product decisions that change scope. Capture: the problem and outcome, hard constraints (`AGENTS.md` hard rules and privacy), scope and non-goals, dependencies and gates, and plain-language acceptance.
+
+**Switch to grill when uncertain.** First settle what you can from the repo. If the problem, the outcome or a decision that changes scope is still unclear, say so in one line, then read `.agents/skills/grill/SKILL.md` and follow it in this session. The switch needs no approval. Don't guess, and don't write a recipe yet. One self-contained question doesn't need a grill. Return to Phase 1 once the owner confirms the shared understanding. If the uncertainty appears in a later phase, do the same.
 
 ## Phase 2 — Evidence
 
@@ -63,6 +69,10 @@ An itemised manual checklist is mandatory only when `AGENTS.md` → Verification
 
 For each UI slice, name its reference pictures and how to reproduce them in `exec.md`. Compare the implementation with the same fixtures, dimensions, theme and text scale, then record matches, differences or gaps in `PROGRESS.md`. The interactive mockup remains authoritative for behaviour. Keep implementation evidence separate from design references.
 
+## Owner actions
+
+For C2+, list everything the build, checks and release need from the owner in `exec.md` § Owner actions. Walk each slice and gate through to release and ask what would make the Foreman stop. Then clear the rows under `docs/agents/foreman.md` → Clear owner actions first. Start during planning, so the owner gets one batch of requests alongside the approval question.
+
 ## Grade confirmation
 
 After Phase 5, re-check the grade against the evidenced files, layers, slices and protected mechanisms. C3-C4: read `references/complex-plans.md` and apply it.
@@ -79,4 +89,4 @@ If this is a separate planning session with an active Foreman, approval leads to
 6. One authority per concern: `plan.html` the owner's summary, how it works, why, and what to check; `exec.md` requirements and execution (and Smart Review for C4); `PROGRESS.md` the build log; `OUTCOME.md` C4 results. Cite, don't duplicate. Keep `grill-summary.md`/`level-up.md` until approval, then delete them once `plan.html` + `exec.md` hold every decision. After each slice, update only that card's `state` and `NOW` in `plan.html`.
 7. After the last slice (and the C4 final audit's fixes), redraw How it works from the code as built. Mark it Built with the date, change every step that moved, and add real counts from `PROGRESS.md` (counts only).
 8. Add or update the plan's row in `docs/plans/README.md` only after approval (`references/parking.md` if the owner parks it). Plan status lives there; never copy it into `STATUS.md`.
-9. Present grade, scope, file and commit count, estimate, slices, gates, links and, for C3-C4, how it fits the build queue (overlaps and recommended position). For C3-C4 also show each slice's worker; only if the plan has parallel waves, ask once whether they may use worktrees (record the answer in `exec.md` § Standing decisions). Then ask for approval. Build only after explicit approval; C3-C4 follow the execution contract in `references/complex-plans.md`.
+9. Present grade, scope, file and commit count, estimate, slices, gates, links and, for C3-C4, how it fits the build queue (overlaps and recommended position). For C3-C4 also show each slice's worker; only if the plan has parallel waves, ask once whether they may use worktrees (record the answer in `exec.md` § Standing decisions). List the open § Owner actions in the same message, including any `after build` rows the owner must accept. Then ask for approval. Approval alone doesn't make a plan ready: hand it over only when its owner actions are cleared. Build only after explicit approval; C3-C4 follow the execution contract in `references/complex-plans.md`.

@@ -51,8 +51,10 @@ slice.
 Each slice records: ID/title, `Depends:`, `Worker:`, usable outcome and demo,
 exact file/symbol changes, tests, stop conditions, verification, acceptance-story
 IDs (point at Phase 3 numbers), rollback, and unverifiable gaps. Mark a 🟡
-high-effort slice with one clause saying why (a protected mechanism, a migration,
-auth or security, a tricky algorithm, no existing pattern). No other tier tagging.
+high-effort slice with one clause saying what the builder must work out (a tricky algorithm,
+concurrency or recovery logic, a migration that rewrites existing data, no existing pattern).
+Risk alone isn't a reason: a slice touching a protected mechanism gets a `proofreader` either way.
+No other tier tagging.
 
 Before approval, review each slice: can the owner exercise its complete journey,
 and does its acceptance test cross the real local layers? Rename or re-slice steps
@@ -66,7 +68,7 @@ worker briefs, reports, and independent verification.
 
 | Slice | `Worker:` | Model |
 | --- | --- | --- |
-| 🟢 follows an existing pattern | `slice-builder` | Sonnet |
+| 🟢 follows an existing pattern or is fully specified | `slice-builder` | Sonnet |
 | 🟡 high-effort | `slice-builder-hard` | Opus |
 | live check of a built slice | `inspector` | Sonnet |
 | needs the owner or the Foreman's context (e.g. final audit) | `inline` | Foreman |

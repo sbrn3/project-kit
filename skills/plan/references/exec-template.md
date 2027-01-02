@@ -32,6 +32,16 @@ into the Foreman context.
 - Unverifiable steps: record a gap; never claim a pass.
 - Cross-slice integration owner: {{inline task}}
 
+## Owner actions
+
+<!-- Clear before handoff: docs/agents/foreman.md → Clear owner actions first.
+Status: cleared (date + how it was proved) | open | after build (why + blocks release? + owner accepted date).
+If there are none, write "None" and what was checked. -->
+
+| Action or access | Needed by | Status and proof |
+| --- | --- | --- |
+| {{decision, login, app, device or approval}} | {{slice or gate}} | {{status}} |
+
 ## Queue fit
 
 <!-- C3-C4 only. Delete for C2 or if the project has no Build queue issue. -->
@@ -58,7 +68,7 @@ Standing decision "Worktrees for parallel waves: approved". See references/compl
 ## S01 — {{owner action and usable result}}
 
 Depends: {{task IDs or none}}. Worker: {{slice-builder | slice-builder-hard | inline}}.
-{{🟡 high-effort: why — omit for ordinary slices}}
+{{🟡 high-effort: what the builder must work out — omit for ordinary slices, even risky ones}}
 
 Outcome: {{what the owner can now do, with supported scope and exclusions}}
 Demo: {{trigger → UI/CLI → service → persistence/adapter → visible result}}

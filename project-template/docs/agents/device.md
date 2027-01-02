@@ -11,3 +11,9 @@ For an affected layout or interaction on a web app that supports desktop and pho
 3. Assert the result of the interaction and capture the relevant state. If a full-device capture is needed, take a browser screenshot first, then capture the device display. Open the saved image and verify it shows the intended content and system UI before citing it as evidence. Record any unavailable target or unverified behavior as a gap.
 
 Keep the device check focused on the affected flow. Promote repeatable regressions into the project's existing automation when practical. Follow the project's verification policy for the release gate.
+
+## Android emulator
+
+If the project uses one, record its virtual device name here, with the commands that find it, start it and open the app in its browser.
+
+Look for the emulator before calling it unavailable: run `adb devices`, try the Android SDK's own folder if `adb` isn't found, and list the virtual devices with `emulator -list-avds`. Leave an emulator you didn't start running. Report Android as unavailable only with the commands you tried and what they returned.
